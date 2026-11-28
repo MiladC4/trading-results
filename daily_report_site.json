@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-28 15:06 UTC",
+  "date": "2026-11-28 15:13 UTC",
   "cash": 7535.72,
-  "equity": 9733.2,
-  "pnl": 39.71,
-  "pnl_pct": 0.4,
+  "equity": 9729.99,
+  "pnl": 42.14,
+  "pnl_pct": 0.42,
   "open_positions": 12,
   "closed_trades": 431,
   "realized_usd": 34.86,
-  "unrealized_usd": 4.85,
-  "open_value_usd": 2196.7,
-  "legacy_usd": -306.51,
+  "unrealized_usd": 7.28,
+  "open_value_usd": 2194.27,
+  "legacy_usd": -312.14,
   "best_trade_usd": 4.11,
   "worst_trade_usd": -4.13,
   "sane_closed": 431,
@@ -119,14 +119,14 @@
       "symbol": "A/USDT",
       "side": "SHORT",
       "entry": 0.06235,
-      "current": 0.06229,
-      "pnl_pct": 0.1,
-      "chg_pct": -0.1,
+      "current": 0.06217,
+      "pnl_pct": 0.29,
+      "chg_pct": -0.29,
       "tp": 0.06062404910506541,
       "sl": 0.06364446317120094,
-      "tp_dist_pct": 2.67,
-      "sl_dist_pct": -2.17,
-      "age_min": 21.1,
+      "tp_dist_pct": 2.49,
+      "sl_dist_pct": -2.37,
+      "age_min": 28.9,
       "trail_armed": false
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.07097117719699336,
       "tp_dist_pct": 4.13,
       "sl_dist_pct": -3.61,
-      "age_min": 21.2,
+      "age_min": 29.0,
       "trail_armed": false
     },
     {
@@ -158,7 +158,7 @@
       "sl": 0.003626904261934423,
       "tp_dist_pct": 2.54,
       "sl_dist_pct": -2.4,
-      "age_min": 21.3,
+      "age_min": 29.1,
       "trail_armed": false
     },
     {
@@ -174,7 +174,7 @@
       "sl": 0.6390556901087214,
       "tp_dist_pct": 1.69,
       "sl_dist_pct": -2.53,
-      "age_min": 21.4,
+      "age_min": 29.2,
       "trail_armed": false
     },
     {
@@ -183,14 +183,14 @@
       "symbol": "CFX/USDT",
       "side": "SHORT",
       "entry": 0.03322,
-      "current": 0.03314,
-      "pnl_pct": 0.24,
-      "chg_pct": -0.24,
+      "current": 0.03303,
+      "pnl_pct": 0.57,
+      "chg_pct": -0.57,
       "tp": 0.032586372788880866,
       "sl": 0.03369522040833935,
-      "tp_dist_pct": 1.67,
-      "sl_dist_pct": -1.68,
-      "age_min": 21.5,
+      "tp_dist_pct": 1.34,
+      "sl_dist_pct": -2.01,
+      "age_min": 29.4,
       "trail_armed": false
     },
     {
@@ -206,7 +206,7 @@
       "sl": 0.008900342424340273,
       "tp_dist_pct": 1.15,
       "sl_dist_pct": -2.07,
-      "age_min": 21.6,
+      "age_min": 29.5,
       "trail_armed": false
     },
     {
@@ -222,7 +222,7 @@
       "sl": 0.09619950743950832,
       "tp_dist_pct": 1.58,
       "sl_dist_pct": -1.37,
-      "age_min": 21.7,
+      "age_min": 29.6,
       "trail_armed": false
     },
     {
@@ -238,7 +238,7 @@
       "sl": 0.10259557521085019,
       "tp_dist_pct": 2.82,
       "sl_dist_pct": -2.29,
-      "age_min": 21.8,
+      "age_min": 29.7,
       "trail_armed": false
     },
     {
@@ -254,7 +254,7 @@
       "sl": 0.07908098123718434,
       "tp_dist_pct": 2.74,
       "sl_dist_pct": -2.15,
-      "age_min": 21.9,
+      "age_min": 29.8,
       "trail_armed": false
     },
     {
@@ -270,7 +270,7 @@
       "sl": 0.01636275988555017,
       "tp_dist_pct": 1.35,
       "sl_dist_pct": -1.44,
-      "age_min": 22.0,
+      "age_min": 29.9,
       "trail_armed": false
     },
     {
@@ -286,7 +286,7 @@
       "sl": 6.304869866522261,
       "tp_dist_pct": 2.23,
       "sl_dist_pct": -1.95,
-      "age_min": 22.1,
+      "age_min": 30.0,
       "trail_armed": false
     },
     {
@@ -302,7 +302,7 @@
       "sl": 0.02841885579722005,
       "tp_dist_pct": 1.68,
       "sl_dist_pct": -1.82,
-      "age_min": 22.1,
+      "age_min": 30.1,
       "trail_armed": false
     }
   ],
@@ -419,7 +419,7 @@
     }
   ],
   "tuner": {
-    "ts": 1795878326616,
+    "ts": 1795878783313,
     "n": 455,
     "overall": {
       "n": 455,
