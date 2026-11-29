@@ -173,6 +173,26 @@
             <p id="no-closed" style="display:none; color:#8b949e;">No closed trades yet</p>
         </div>
         
+        <div class="card">
+            <h2>🪙 ۱۰ کوین سودده در مجموع</h2>
+            <table id="top-coins-table">
+                <thead>
+                    <tr>
+                        <th>کوین</th>
+                        <th>تعداد معامله</th>
+                        <th>سودده</th>
+                        <th>زیانده</th>
+                        <th>سود کل ($)</th>
+                        <th>زیان کل ($)</th>
+                        <th>خالص ($)</th>
+                        <th>میانگین هر معامله ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="top-coins-body"></tbody>
+            </table>
+            <p id="no-top-coins" style="display:none; color:#8b949e;">هنوز کوین سودده‌ای در مجموع ثبت نشده</p>
+        </div>
+
         <div class="live-strip" id="live-strip"></div>
 
         <div class="timestamp" id="last-update"></div>
@@ -383,6 +403,16 @@
                             ${staleTxt ? `<span>${staleTxt}</span>` : ''}
                         `;
                     }
+
+                    // ۱۰ کوین سودده در مجموع (درخواست میلاد)
+                    const tcb = document.getElementById('top-coins-body');
+                    const tc = data.top_coins || [];
+                    document.getElementById('no-top-coins').style.display = tc.length ? 'none' : 'block';
+                    document.getElementById('top-coins-table').style.display = tc.length ? '' : 'none';
+                    tcb.innerHTML = tc.map((c, i) => {
+                        const netColor = c.net > 0 ? '#3fb950' : '#f85149';
+                        return `<tr><td style="text-align:left;"><b>${c.symbol}</b></td><td>${c.n}</td><td style="color:#3fb950;">${c.wins}</td><td style="color:#f85149;">${c.losses}</td><td style="color:#3fb950;">+$${c.gross_win.toFixed(2)}</td><td style="color:#f85149;">-$${Math.abs(c.gross_loss).toFixed(2)}</td><td style="color:${netColor};font-weight:bold;">$${c.net.toFixed(2)}</td><td style="color:${c.avg > 0 ? '#3fb950' : '#f85149'};">$${c.avg.toFixed(2)}</td></tr>`;
+                    }).join('');
 
                     async function loadEquityChart() {
                         try {
