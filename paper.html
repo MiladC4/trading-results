@@ -210,6 +210,7 @@
         }
         
         function render(data) {
+            renderTopCoins(data);
             // PAUSED banner: the book is not trading, and the reader must
             // see that before reading any performance number.
             if (data.trading_paused) {
@@ -404,15 +405,17 @@
                         `;
                     }
 
-                    // ۱۰ کوین سودده در مجموع (درخواست میلاد)
-                    const tcb = document.getElementById('top-coins-body');
-                    const tc = data.top_coins || [];
-                    document.getElementById('no-top-coins').style.display = tc.length ? 'none' : 'block';
-                    document.getElementById('top-coins-table').style.display = tc.length ? '' : 'none';
-                    tcb.innerHTML = tc.map((c, i) => {
-                        const netColor = c.net > 0 ? '#3fb950' : '#f85149';
-                        return `<tr><td style="text-align:left;"><b>${c.symbol}</b></td><td>${c.n}</td><td style="color:#3fb950;">${c.wins}</td><td style="color:#f85149;">${c.losses}</td><td style="color:#3fb950;">+$${c.gross_win.toFixed(2)}</td><td style="color:#f85149;">-$${Math.abs(c.gross_loss).toFixed(2)}</td><td style="color:${netColor};font-weight:bold;">$${c.net.toFixed(2)}</td><td style="color:${c.avg > 0 ? '#3fb950' : '#f85149'};">$${c.avg.toFixed(2)}</td></tr>`;
-                    }).join('');
+                    // ۱۰ کوین سودده در مجموع (درخواست میلاد) — از داخل render(data) صدا زده می‌شود
+                    function renderTopCoins(data) {
+                        const tcb = document.getElementById('top-coins-body');
+                        const tc = data.top_coins || [];
+                        document.getElementById('no-top-coins').style.display = tc.length ? 'none' : 'block';
+                        document.getElementById('top-coins-table').style.display = tc.length ? '' : 'none';
+                        tcb.innerHTML = tc.map((c, i) => {
+                            const netColor = c.net > 0 ? '#3fb950' : '#f85149';
+                            return `<tr><td style="text-align:left;"><b>${c.symbol}</b></td><td>${c.n}</td><td style="color:#3fb950;">${c.wins}</td><td style="color:#f85149;">${c.losses}</td><td style="color:#3fb950;">+$${c.gross_win.toFixed(2)}</td><td style="color:#f85149;">-$${Math.abs(c.gross_loss).toFixed(2)}</td><td style="color:${netColor};font-weight:bold;">$${c.net.toFixed(2)}</td><td style="color:${c.avg > 0 ? '#3fb950' : '#f85149'};">$${c.avg.toFixed(2)}</td></tr>`;
+                        }).join('');
+                    }
 
                     async function loadEquityChart() {
                         try {
