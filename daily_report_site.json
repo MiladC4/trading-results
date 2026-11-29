@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-29 04:21 UTC",
+  "date": "2026-11-29 04:28 UTC",
   "cash": 8151.49,
-  "equity": 9713.73,
-  "pnl": 52.75,
+  "equity": 9713.84,
+  "pnl": 52.58,
   "pnl_pct": 0.53,
   "open_positions": 8,
   "closed_trades": 440,
   "realized_usd": 45.18,
-  "unrealized_usd": 7.57,
-  "open_value_usd": 1562.19,
-  "legacy_usd": -339.02,
+  "unrealized_usd": 7.4,
+  "open_value_usd": 1562.36,
+  "legacy_usd": -338.74,
   "best_trade_usd": 4.11,
   "worst_trade_usd": -4.13,
   "sane_closed": 440,
@@ -126,7 +126,7 @@
       "sl": 0.06364446317120094,
       "tp_dist_pct": 1.31,
       "sl_dist_pct": -3.6,
-      "age_min": 816.6,
+      "age_min": 823.4,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.07097117719699336,
       "tp_dist_pct": 4.27,
       "sl_dist_pct": -3.46,
-      "age_min": 816.7,
+      "age_min": 823.5,
       "trail_armed": false
     },
     {
@@ -158,7 +158,7 @@
       "sl": 0.003626904261934423,
       "tp_dist_pct": 0.86,
       "sl_dist_pct": -4.16,
-      "age_min": 816.8,
+      "age_min": 823.6,
       "trail_armed": true
     },
     {
@@ -174,7 +174,7 @@
       "sl": 0.6390556901087214,
       "tp_dist_pct": 0.02,
       "sl_dist_pct": -4.27,
-      "age_min": 816.9,
+      "age_min": 823.7,
       "trail_armed": true
     },
     {
@@ -183,14 +183,14 @@
       "symbol": "ENA/USDT",
       "side": "SHORT",
       "entry": 0.1004,
-      "current": 0.1004,
-      "pnl_pct": -0.0,
-      "chg_pct": 0.0,
+      "current": 0.1002,
+      "pnl_pct": 0.2,
+      "chg_pct": -0.2,
       "tp": 0.09747256638553307,
       "sl": 0.10259557521085019,
-      "tp_dist_pct": 2.92,
-      "sl_dist_pct": -2.19,
-      "age_min": 817.0,
+      "tp_dist_pct": 2.72,
+      "sl_dist_pct": -2.39,
+      "age_min": 823.7,
       "trail_armed": false
     },
     {
@@ -199,14 +199,14 @@
       "symbol": "INJ/USDT",
       "side": "SHORT",
       "entry": 6.194,
-      "current": 6.197,
-      "pnl_pct": -0.05,
-      "chg_pct": 0.05,
+      "current": 6.183,
+      "pnl_pct": 0.18,
+      "chg_pct": -0.18,
       "tp": 6.046173511303651,
       "sl": 6.304869866522261,
-      "tp_dist_pct": 2.43,
-      "sl_dist_pct": -1.74,
-      "age_min": 817.0,
+      "tp_dist_pct": 2.21,
+      "sl_dist_pct": -1.97,
+      "age_min": 823.8,
       "trail_armed": false
     },
     {
@@ -215,14 +215,14 @@
       "symbol": "COW/USDT",
       "side": "SHORT",
       "entry": 0.0931,
-      "current": 0.0936,
-      "pnl_pct": -0.54,
-      "chg_pct": 0.54,
+      "current": 0.0939,
+      "pnl_pct": -0.86,
+      "chg_pct": 0.86,
       "tp": 0.09118739460292008,
       "sl": 0.09453445404780994,
-      "tp_dist_pct": 2.58,
-      "sl_dist_pct": -1.0,
-      "age_min": 430.0,
+      "tp_dist_pct": 2.89,
+      "sl_dist_pct": -0.68,
+      "age_min": 436.7,
       "trail_armed": false
     },
     {
@@ -231,14 +231,14 @@
       "symbol": "CRCLB/USDT",
       "side": "SHORT",
       "entry": 49.12,
-      "current": 49.19,
-      "pnl_pct": -0.14,
-      "chg_pct": 0.14,
+      "current": 49.21,
+      "pnl_pct": -0.18,
+      "chg_pct": 0.18,
       "tp": 48.69391274837968,
       "sl": 49.439565438715235,
-      "tp_dist_pct": 1.01,
-      "sl_dist_pct": -0.51,
-      "age_min": 379.9,
+      "tp_dist_pct": 1.05,
+      "sl_dist_pct": -0.47,
+      "age_min": 386.6,
       "trail_armed": false
     }
   ],
@@ -355,7 +355,7 @@
     }
   ],
   "tuner": {
-    "ts": 1795926060921,
+    "ts": 1795926468192,
     "n": 464,
     "overall": {
       "n": 464,
