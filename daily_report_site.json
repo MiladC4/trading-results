@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29 05:18 UTC",
+  "date": "2026-11-29 05:19 UTC",
   "cash": 8321.79,
   "equity": 9717.59,
   "pnl": 48.62,
@@ -126,7 +126,7 @@
       "sl": 0.06364446317120094,
       "tp_dist_pct": 1.76,
       "sl_dist_pct": -3.13,
-      "age_min": 873.5,
+      "age_min": 874.7,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.07097117719699336,
       "tp_dist_pct": 4.96,
       "sl_dist_pct": -2.71,
-      "age_min": 873.7,
+      "age_min": 874.8,
       "trail_armed": false
     },
     {
@@ -158,7 +158,7 @@
       "sl": 0.003626904261934423,
       "tp_dist_pct": 1.96,
       "sl_dist_pct": -3.01,
-      "age_min": 873.8,
+      "age_min": 874.9,
       "trail_armed": true
     },
     {
@@ -174,7 +174,7 @@
       "sl": 0.10259557521085019,
       "tp_dist_pct": 2.82,
       "sl_dist_pct": -2.29,
-      "age_min": 873.9,
+      "age_min": 874.9,
       "trail_armed": false
     },
     {
@@ -190,7 +190,7 @@
       "sl": 6.304869866522261,
       "tp_dist_pct": 2.2,
       "sl_dist_pct": -1.99,
-      "age_min": 874.0,
+      "age_min": 875.0,
       "trail_armed": false
     },
     {
@@ -206,7 +206,7 @@
       "sl": 0.09453445404780994,
       "tp_dist_pct": 2.79,
       "sl_dist_pct": -0.78,
-      "age_min": 487.0,
+      "age_min": 487.9,
       "trail_armed": false
     },
     {
@@ -222,7 +222,7 @@
       "sl": 49.439565438715235,
       "tp_dist_pct": 1.23,
       "sl_dist_pct": -0.28,
-      "age_min": 436.8,
+      "age_min": 437.8,
       "trail_armed": false
     }
   ],
