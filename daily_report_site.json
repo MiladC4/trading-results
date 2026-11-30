@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30 04:58 UTC",
+  "date": "2026-11-30 04:59 UTC",
   "cash": 9573.69,
   "equity": 9720.32,
   "pnl": 39.38,
@@ -126,7 +126,7 @@
       "sl": 4.0059878619768465,
       "tp_dist_pct": 4.8,
       "sl_dist_pct": -6.69,
-      "age_min": 1171.4,
+      "age_min": 1171.8,
       "trail_armed": false
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.05587333721138368,
       "tp_dist_pct": 3.26,
       "sl_dist_pct": -5.52,
-      "age_min": 1041.6,
+      "age_min": 1042.0,
       "trail_armed": true
     }
   ],
