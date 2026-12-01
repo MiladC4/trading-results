@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01 04:58 UTC",
+  "date": "2026-12-01 05:03 UTC",
   "cash": 9647.2,
   "equity": 9746.21,
   "pnl": 3.9,
@@ -119,14 +119,14 @@
       "symbol": "PIEVERSE/USDT",
       "side": "SHORT",
       "entry": 3.76074,
-      "current": 3.38128,
-      "pnl_pct": 10.09,
-      "chg_pct": -10.09,
+      "current": 3.37877,
+      "pnl_pct": 10.16,
+      "chg_pct": -10.16,
       "tp": 2.9160024150900226,
       "sl": 4.394293188682484,
-      "tp_dist_pct": 13.76,
-      "sl_dist_pct": -29.96,
-      "age_min": 765.8,
+      "tp_dist_pct": 13.7,
+      "sl_dist_pct": -30.06,
+      "age_min": 770.8,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "NIGHT/USDT",
       "side": "SHORT",
       "entry": 0.0512,
-      "current": 0.05234,
-      "pnl_pct": -2.23,
-      "chg_pct": 2.23,
+      "current": 0.05235,
+      "pnl_pct": -2.25,
+      "chg_pct": 2.25,
       "tp": 0.048547862947534846,
       "sl": 0.05318910278934887,
-      "tp_dist_pct": 7.25,
-      "sl_dist_pct": -1.62,
-      "age_min": 756.0,
+      "tp_dist_pct": 7.26,
+      "sl_dist_pct": -1.6,
+      "age_min": 761.1,
       "trail_armed": false
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796101063642,
+    "ts": 1796101368284,
     "n": 512,
     "overall": {
       "n": 512,
