@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-01 05:43 UTC",
+  "date": "2026-12-01 05:53 UTC",
   "cash": 9647.2,
-  "equity": 9745.94,
-  "pnl": 4.16,
+  "equity": 9745.97,
+  "pnl": 4.13,
   "pnl_pct": 0.04,
   "open_positions": 2,
   "closed_trades": 488,
   "realized_usd": 3.82,
-  "unrealized_usd": 0.34,
-  "open_value_usd": 98.74,
-  "legacy_usd": -258.22,
+  "unrealized_usd": 0.31,
+  "open_value_usd": 98.77,
+  "legacy_usd": -258.16,
   "best_trade_usd": 4.11,
   "worst_trade_usd": -4.13,
   "sane_closed": 488,
@@ -119,14 +119,14 @@
       "symbol": "PIEVERSE/USDT",
       "side": "SHORT",
       "entry": 3.76074,
-      "current": 3.25795,
-      "pnl_pct": 13.37,
-      "chg_pct": -13.37,
+      "current": 3.26381,
+      "pnl_pct": 13.21,
+      "chg_pct": -13.21,
       "tp": 2.9160024150900226,
       "sl": 4.394293188682484,
-      "tp_dist_pct": 10.5,
-      "sl_dist_pct": -34.88,
-      "age_min": 811.4,
+      "tp_dist_pct": 10.66,
+      "sl_dist_pct": -34.64,
+      "age_min": 820.7,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.05318910278934887,
       "tp_dist_pct": 7.63,
       "sl_dist_pct": -1.2,
-      "age_min": 801.6,
+      "age_min": 811.0,
       "trail_armed": false
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796103798530,
+    "ts": 1796104360773,
     "n": 512,
     "overall": {
       "n": 512,
