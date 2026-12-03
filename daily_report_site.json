@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-03 10:15 UTC",
+  "date": "2026-12-03 10:25 UTC",
   "cash": 9575.56,
-  "equity": 9695.19,
-  "pnl": 50.88,
+  "equity": 9694.81,
+  "pnl": 51.25,
   "pnl_pct": 0.51,
   "open_positions": 2,
   "closed_trades": 502,
   "realized_usd": 45.61,
-  "unrealized_usd": 5.27,
-  "open_value_usd": 119.63,
-  "legacy_usd": -355.69,
+  "unrealized_usd": 5.65,
+  "open_value_usd": 119.26,
+  "legacy_usd": -356.44,
   "best_trade_usd": 4.15,
   "worst_trade_usd": -4.13,
   "sane_closed": 502,
@@ -126,7 +126,7 @@
       "sl": 0.06505932069730025,
       "tp_dist_pct": 9.57,
       "sl_dist_pct": -23.45,
-      "age_min": 642.1,
+      "age_min": 652.1,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "JST/USDT",
       "side": "SHORT",
       "entry": 0.15352,
-      "current": 0.14862,
-      "pnl_pct": 3.19,
-      "chg_pct": -3.19,
+      "current": 0.14805,
+      "pnl_pct": 3.56,
+      "chg_pct": -3.56,
       "tp": 0.1471642927761789,
       "sl": 0.1582867804178658,
-      "tp_dist_pct": 0.98,
-      "sl_dist_pct": -6.5,
-      "age_min": 451.1,
+      "tp_dist_pct": 0.6,
+      "sl_dist_pct": -6.91,
+      "age_min": 461.1,
       "trail_armed": true
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796292918458,
+    "ts": 1796293520576,
     "n": 526,
     "overall": {
       "n": 526,
