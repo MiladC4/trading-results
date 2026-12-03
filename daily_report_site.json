@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-03 00:06 UTC",
+  "date": "2026-12-03 00:13 UTC",
   "cash": 8300.78,
-  "equity": 9737.11,
-  "pnl": 11.16,
-  "pnl_pct": 0.11,
+  "equity": 9736.2,
+  "pnl": 12.07,
+  "pnl_pct": 0.12,
   "open_positions": 12,
   "closed_trades": 490,
   "realized_usd": 12.04,
-  "unrealized_usd": -0.89,
-  "open_value_usd": 1436.33,
-  "legacy_usd": -274.05,
+  "unrealized_usd": 0.03,
+  "open_value_usd": 1435.41,
+  "legacy_usd": -275.87,
   "best_trade_usd": 4.15,
   "worst_trade_usd": -4.13,
   "sane_closed": 490,
@@ -119,14 +119,14 @@
       "symbol": "A/USDT",
       "side": "SHORT",
       "entry": 0.0617,
-      "current": 0.06171,
-      "pnl_pct": -0.02,
-      "chg_pct": 0.02,
+      "current": 0.06152,
+      "pnl_pct": 0.29,
+      "chg_pct": -0.29,
       "tp": 0.05958797133361416,
       "sl": 0.06328402149978937,
-      "tp_dist_pct": 3.44,
-      "sl_dist_pct": -2.55,
-      "age_min": 32.9,
+      "tp_dist_pct": 3.14,
+      "sl_dist_pct": -2.87,
+      "age_min": 40.0,
       "trail_armed": false
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "APE/USDT",
       "side": "SHORT",
       "entry": 0.0576,
-      "current": 0.0571,
-      "pnl_pct": 0.87,
-      "chg_pct": -0.87,
+      "current": 0.057,
+      "pnl_pct": 1.04,
+      "chg_pct": -1.04,
       "tp": 0.04765423907026632,
       "sl": 0.06505932069730025,
-      "tp_dist_pct": 16.54,
-      "sl_dist_pct": -13.94,
-      "age_min": 33.0,
+      "tp_dist_pct": 16.4,
+      "sl_dist_pct": -14.14,
+      "age_min": 40.1,
       "trail_armed": false
     },
     {
@@ -158,7 +158,7 @@
       "sl": 2.3161507274963404,
       "tp_dist_pct": 3.99,
       "sl_dist_pct": -3.31,
-      "age_min": 33.1,
+      "age_min": 40.2,
       "trail_armed": false
     },
     {
@@ -174,7 +174,7 @@
       "sl": 0.0036373328476061307,
       "tp_dist_pct": 4.66,
       "sl_dist_pct": -3.6,
-      "age_min": 33.2,
+      "age_min": 40.3,
       "trail_armed": false
     },
     {
@@ -190,7 +190,7 @@
       "sl": 1.1909918114821672,
       "tp_dist_pct": 3.13,
       "sl_dist_pct": -2.49,
-      "age_min": 33.3,
+      "age_min": 40.4,
       "trail_armed": false
     },
     {
@@ -206,7 +206,7 @@
       "sl": 0.6444909775014196,
       "tp_dist_pct": 3.52,
       "sl_dist_pct": -2.72,
-      "age_min": 33.4,
+      "age_min": 40.5,
       "trail_armed": false
     },
     {
@@ -222,7 +222,7 @@
       "sl": 59886.9437583992,
       "tp_dist_pct": 2.11,
       "sl_dist_pct": -1.33,
-      "age_min": 33.5,
+      "age_min": 40.6,
       "trail_armed": false
     },
     {
@@ -231,14 +231,14 @@
       "symbol": "CHZ/USDT",
       "side": "SHORT",
       "entry": 0.00863,
-      "current": 0.00862,
-      "pnl_pct": 0.12,
-      "chg_pct": -0.12,
+      "current": 0.00859,
+      "pnl_pct": 0.46,
+      "chg_pct": -0.46,
       "tp": 0.008328117581648576,
       "sl": 0.008856411813763568,
-      "tp_dist_pct": 3.39,
-      "sl_dist_pct": -2.74,
-      "age_min": 33.6,
+      "tp_dist_pct": 3.05,
+      "sl_dist_pct": -3.1,
+      "age_min": 40.6,
       "trail_armed": false
     },
     {
@@ -254,7 +254,7 @@
       "sl": 18.2620579258002,
       "tp_dist_pct": 1.81,
       "sl_dist_pct": -1.46,
-      "age_min": 33.7,
+      "age_min": 40.7,
       "trail_armed": false
     },
     {
@@ -270,7 +270,7 @@
       "sl": 0.10711302408400643,
       "tp_dist_pct": 5.48,
       "sl_dist_pct": -2.11,
-      "age_min": 33.8,
+      "age_min": 40.8,
       "trail_armed": false
     },
     {
@@ -279,14 +279,14 @@
       "symbol": "FARTCOIN/USDT",
       "side": "SHORT",
       "entry": 0.08236,
-      "current": 0.08292,
-      "pnl_pct": -0.68,
-      "chg_pct": 0.68,
+      "current": 0.08308,
+      "pnl_pct": -0.87,
+      "chg_pct": 0.87,
       "tp": 0.07944733674717787,
       "sl": 0.0845444974396166,
-      "tp_dist_pct": 4.19,
-      "sl_dist_pct": -1.96,
-      "age_min": 33.9,
+      "tp_dist_pct": 4.37,
+      "sl_dist_pct": -1.76,
+      "age_min": 40.9,
       "trail_armed": false
     },
     {
@@ -295,14 +295,14 @@
       "symbol": "GRASS/USDT",
       "side": "SHORT",
       "entry": 0.3616,
-      "current": 0.3596,
-      "pnl_pct": 0.55,
-      "chg_pct": -0.55,
+      "current": 0.3583,
+      "pnl_pct": 0.91,
+      "chg_pct": -0.91,
       "tp": 0.3441424162705493,
       "sl": 0.374693187797088,
-      "tp_dist_pct": 4.3,
-      "sl_dist_pct": -4.2,
-      "age_min": 34.0,
+      "tp_dist_pct": 3.95,
+      "sl_dist_pct": -4.58,
+      "age_min": 41.0,
       "trail_armed": false
     }
   ],
@@ -419,7 +419,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796256352303,
+    "ts": 1796256779260,
     "n": 514,
     "overall": {
       "n": 514,
