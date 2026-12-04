@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-04 18:53 UTC",
-  "cash": 9573.52,
-  "equity": 9687.62,
-  "pnl": 56.82,
+  "date": "2026-12-04 19:05 UTC",
+  "cash": 9639.28,
+  "equity": 9687.22,
+  "pnl": 57.13,
   "pnl_pct": 0.57,
-  "open_positions": 2,
-  "closed_trades": 508,
-  "realized_usd": 51.05,
-  "unrealized_usd": 5.78,
-  "open_value_usd": 114.1,
-  "legacy_usd": -369.21,
+  "open_positions": 1,
+  "closed_trades": 509,
+  "realized_usd": 55.13,
+  "unrealized_usd": 2.0,
+  "open_value_usd": 47.94,
+  "legacy_usd": -369.91,
   "best_trade_usd": 4.15,
   "worst_trade_usd": -4.13,
-  "sane_closed": 508,
+  "sane_closed": 509,
   "dollar_window_note": "\u0627\u0639\u062f\u0627\u062f \u062f\u0644\u0627\u0631\u06cc (\u0633\u0648\u062f \u062a\u062d\u0642\u0642\u200c\u06cc\u0627\u0641\u062a\u0647\u060c \u0628\u0647\u062a\u0631\u06cc\u0646/\u0628\u062f\u062a\u0631\u06cc\u0646 \u0627\u0633\u062a\u0631\u0627\u062a\u0698\u06cc\u060c PnL \u0631\u0648\u0632) \u0641\u0642\u0637 \u0631\u0648\u06cc \u0645\u0639\u0627\u0645\u0644\u0627\u062a \u067e\u0633 \u0627\u0632 \u0641\u06cc\u06a9\u0633 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af (\u06f2\u06f0\u06f2\u06f6-\u06f1\u06f0-\u06f2\u06f2) \u0645\u062d\u0627\u0633\u0628\u0647 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f \u2014 24 \u0645\u0639\u0627\u0645\u0644\u0647\u0654 \u06f1\u06f0-\u06f2\u06f0 \u062f\u0631 \u062f\u0648\u0631\u0647\u0654 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af \u062e\u0631\u0627\u0628 \u0628\u0648\u062f\u0646\u062f (notional \u062a\u0627 $\u06f1\u06f1M \u063a\u0644\u0637) \u0648 \u062f\u0631\u0635\u062f\u0634\u0627\u0646 \u0635\u0627\u062f\u0642\u0627\u0646\u0647 \u062f\u0631 \u0648\u06cc\u0646\u200c\u0631\u06cc\u062a \u0648 \u062a\u0639\u062f\u0627\u062f \u0645\u06cc\u200c\u0645\u0627\u0646\u062f \u0627\u0645\u0627 \u062f\u0644\u0627\u0631\u0634\u0627\u0646 \u0642\u0627\u0628\u0644 \u0645\u062d\u0627\u0633\u0628\u0647 \u0646\u06cc\u0633\u062a. Equity = cash + \u0627\u0631\u0632\u0634 \u0628\u0627\u0632\u0627\u0631 \u067e\u0648\u0632\u06cc\u0634\u0646\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0627\u0633\u062a \u0648 \u0628\u0647 \u0647\u0631 \u062f\u0648 \u062f\u0648\u0631\u0647 \u0645\u0631\u0628\u0648\u0637 \u0627\u0633\u062a.",
   "reset_closes_excluded": 0,
-  "win_rate": 30.1,
-  "avg_win": 3.089,
+  "win_rate": 30.3,
+  "avg_win": 3.107,
   "avg_loss": -1.221,
   "reset_at": 1792484079114,
   "reset_note": "paper book reset on the trailing-stop geometry (TP 12 ATR / initial SL 9 ATR / trail 5 ATR) + regime filters (gate D + fee-dead zone + chop 135-155) + $135 size at a constant $3.13 risk per trade, max 12 open. Numbers before this timestamp are archived in backups/ and must not be mixed into this window.",
@@ -116,48 +116,21 @@
     {
       "strategy": "Momentum-Break",
       "strategy_full": "1UtA1u3v",
-      "symbol": "ETHFI/USDT",
-      "side": "SHORT",
-      "entry": 0.4269,
-      "current": 0.4033,
-      "pnl_pct": 5.53,
-      "chg_pct": -5.53,
-      "tp": 0.40144069997804577,
-      "sl": 0.44599447501646566,
-      "tp_dist_pct": 0.46,
-      "sl_dist_pct": -10.59,
-      "age_min": 464.3,
-      "trail_armed": true
-    },
-    {
-      "strategy": "Momentum-Break",
-      "strategy_full": "1UtA1u3v",
       "symbol": "ZK/USDT",
       "side": "SHORT",
       "entry": 0.0055,
-      "current": 0.00529,
-      "pnl_pct": 3.82,
-      "chg_pct": -3.82,
+      "current": 0.00528,
+      "pnl_pct": 4.0,
+      "chg_pct": -4.0,
       "tp": 0.005040592318651596,
       "sl": 0.005844555761011302,
-      "tp_dist_pct": 4.71,
-      "sl_dist_pct": -10.48,
-      "age_min": 464.3,
+      "tp_dist_pct": 4.53,
+      "sl_dist_pct": -10.69,
+      "age_min": 476.4,
       "trail_armed": true
     }
   ],
   "recent_trades": [
-    {
-      "strategy": "Momentum-Break",
-      "symbol": "ATH/USDT",
-      "result": "WIN",
-      "pnl_pct": 4.596,
-      "entry": 0.003513,
-      "exit": 0.003352,
-      "chg_pct": -4.596,
-      "candles": 82,
-      "exit_reason": "tp"
-    },
     {
       "strategy": "Momentum-Break",
       "symbol": "AXS/USDT",
@@ -256,16 +229,27 @@
       "chg_pct": -5.167,
       "candles": 84,
       "exit_reason": "tp"
+    },
+    {
+      "strategy": "Momentum-Break",
+      "symbol": "ETHFI/USDT",
+      "result": "WIN",
+      "pnl_pct": 5.84,
+      "entry": 0.4269,
+      "exit": 0.401969,
+      "chg_pct": -5.84,
+      "candles": 94,
+      "exit_reason": "tp"
     }
   ],
   "tuner": {
-    "ts": 1796410375275,
-    "n": 532,
+    "ts": 1796411111770,
+    "n": 533,
     "overall": {
-      "n": 532,
-      "wr": 29.5,
-      "exp": 0.00051,
-      "tot": 0.271
+      "n": 533,
+      "wr": 29.6,
+      "exp": 0.00062,
+      "tot": 0.329
     },
     "sides": {
       "long": {
@@ -279,10 +263,10 @@
         "long_sum": -0.3329
       },
       "short": {
-        "n": 532,
-        "wr": 29.5,
-        "exp": 0.00051,
-        "tot": 0.271,
+        "n": 533,
+        "wr": 29.6,
+        "exp": 0.00062,
+        "tot": 0.329,
         "banned": false,
         "long_n": 612,
         "long_wr": 45.588235294117645,
@@ -462,13 +446,13 @@
       {
         "uid": "1UtA1u3v",
         "name": "Momentum-Break",
-        "n": 171,
-        "wr": 42.7,
-        "exp": 0.00517,
-        "tot": 0.883,
+        "n": 172,
+        "wr": 43.0,
+        "exp": 0.00548,
+        "tot": 0.942,
         "tp": 4.0,
         "sl": 3.0,
-        "ap": 0.292,
+        "ap": 0.293,
         "tp_pct": 1.17,
         "sl_pct": 0.88,
         "src": "widen",
@@ -618,6 +602,16 @@
       "avg": 0.81
     },
     {
+      "symbol": "ETHFI/USDT",
+      "n": 14,
+      "wins": 5,
+      "losses": 9,
+      "gross_win": 20.05,
+      "gross_loss": -4.32,
+      "net": 15.72,
+      "avg": 1.12
+    },
+    {
       "symbol": "AR/USDT",
       "n": 21,
       "wins": 8,
@@ -636,16 +630,6 @@
       "gross_loss": -3.42,
       "net": 12.64,
       "avg": 2.11
-    },
-    {
-      "symbol": "ETHFI/USDT",
-      "n": 13,
-      "wins": 4,
-      "losses": 9,
-      "gross_win": 15.96,
-      "gross_loss": -4.32,
-      "net": 11.64,
-      "avg": 0.9
     },
     {
       "symbol": "A/USDT",
