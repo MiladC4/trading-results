@@ -55,7 +55,7 @@ tr:hover td{background:#1c2030}
 <div class="pager" id="pager"></div>
 <div class="note">قیمت خروجِ معاملات قدیمی از فرمول دقیقِ معکوسِ کارمزد بازسازی شده است. بیشترین رشد/افت = حداکثر حرکت مطلوب/نامطلوب قیمت در فاصلهٔ ورود تا خروج، از کندل‌های واقعی همان نماد. P&L خالص شامل کارمزد رفت‌وبرگشت ۰.۱۲٪ است. پنجرهٔ داده: معاملات پس از ۱۴۰۳/۰۸/۰۱ (فیکس سایزینگ).</div>
 <script>
-const DATA = {"summary": {"net": 0.0, "n": 0, "wr": 0, "pf": null, "maxdd": 0.0, "avg_win": 0, "avg_loss": 0, "best": 0, "worst": 0, "avg_candles": 0}, "trades": []};
+const DATA = {"summary": {"net": -3.24, "n": 1, "wr": 0.0, "pf": 0.0, "maxdd": -3.24, "avg_win": 0, "avg_loss": -3.24, "best": -3.24, "worst": -3.24, "avg_candles": 52.0}, "trades": [{"sym": "CC/USDT", "strat": "Momentum-Break", "side": "SHORT", "entry_ts": 1796746047146, "exit_ts": 1796761647146, "E": 0.06671, "px": 0.0688912, "qty": 1434.99, "notional": 95.73, "runup": 0.85, "dd": 3.51, "r_pct": -3.388, "usd": -3.24, "why": "sl", "candles": 52, "no": 1, "cum": -3.24}]};
 let state = {q:'', strat:'', res:'', why:'', k:'exit_ts', dir:-1, page:1};
 const PAGE = 20;
 
