@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-09 20:55 UTC",
-  "cash": 9941.44,
-  "equity": 10021.54,
-  "pnl": -24.63,
-  "pnl_pct": -0.25,
-  "open_positions": 3,
-  "closed_trades": 12,
-  "realized_usd": -22.35,
-  "unrealized_usd": -2.28,
-  "open_value_usd": 80.1,
-  "legacy_usd": 46.17,
+  "date": "2026-12-09 21:05 UTC",
+  "cash": 9968.63,
+  "equity": 10021.31,
+  "pnl": -24.42,
+  "pnl_pct": -0.24,
+  "open_positions": 2,
+  "closed_trades": 13,
+  "realized_usd": -25.51,
+  "unrealized_usd": 1.08,
+  "open_value_usd": 52.68,
+  "legacy_usd": 45.73,
   "best_trade_usd": 4.03,
   "worst_trade_usd": -3.36,
-  "sane_closed": 12,
+  "sane_closed": 13,
   "dollar_window_note": "\u0627\u0639\u062f\u0627\u062f \u062f\u0644\u0627\u0631\u06cc (\u0633\u0648\u062f \u062a\u062d\u0642\u0642\u200c\u06cc\u0627\u0641\u062a\u0647\u060c \u0628\u0647\u062a\u0631\u06cc\u0646/\u0628\u062f\u062a\u0631\u06cc\u0646 \u0627\u0633\u062a\u0631\u0627\u062a\u0698\u06cc\u060c PnL \u0631\u0648\u0632) \u0641\u0642\u0637 \u0631\u0648\u06cc \u0645\u0639\u0627\u0645\u0644\u0627\u062a \u067e\u0633 \u0627\u0632 \u0641\u06cc\u06a9\u0633 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af (\u06f2\u06f0\u06f2\u06f6-\u06f1\u06f0-\u06f2\u06f2) \u0645\u062d\u0627\u0633\u0628\u0647 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f \u2014 0 \u0645\u0639\u0627\u0645\u0644\u0647\u0654 \u06f1\u06f0-\u06f2\u06f0 \u062f\u0631 \u062f\u0648\u0631\u0647\u0654 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af \u062e\u0631\u0627\u0628 \u0628\u0648\u062f\u0646\u062f (notional \u062a\u0627 $\u06f1\u06f1M \u063a\u0644\u0637) \u0648 \u062f\u0631\u0635\u062f\u0634\u0627\u0646 \u0635\u0627\u062f\u0642\u0627\u0646\u0647 \u062f\u0631 \u0648\u06cc\u0646\u200c\u0631\u06cc\u062a \u0648 \u062a\u0639\u062f\u0627\u062f \u0645\u06cc\u200c\u0645\u0627\u0646\u062f \u0627\u0645\u0627 \u062f\u0644\u0627\u0631\u0634\u0627\u0646 \u0642\u0627\u0628\u0644 \u0645\u062d\u0627\u0633\u0628\u0647 \u0646\u06cc\u0633\u062a. Equity = cash + \u0627\u0631\u0632\u0634 \u0628\u0627\u0632\u0627\u0631 \u067e\u0648\u0632\u06cc\u0634\u0646\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0627\u0633\u062a \u0648 \u0628\u0647 \u0647\u0631 \u062f\u0648 \u062f\u0648\u0631\u0647 \u0645\u0631\u0628\u0648\u0637 \u0627\u0633\u062a.",
   "reset_closes_excluded": 0,
-  "win_rate": 8.3,
+  "win_rate": 7.7,
   "avg_win": 3.341,
-  "avg_loss": -2.602,
+  "avg_loss": -3.478,
   "reset_at": 1796738357436,
   "reset_note": "clean reset 2026-12-08: audit found pre-reset entries were filled on STALE candles (16/16 sampled 7min-49.7h old, phantom fills up to +-9% vs real LBank range) and truncated candle snapshots (59% mismatch); freshness gate (>15min) + closed-only candle store are active from this timestamp. Old book: equity $9,685.05 (= 10000 - 374.2 legacy + 59.24 post-sizing-fix) - archived in backups/ and below.",
   "window": "post-reset",
@@ -119,14 +119,14 @@
       "symbol": "KAS/USDT",
       "side": "SHORT",
       "entry": 0.02688,
-      "current": 0.02577,
-      "pnl_pct": 4.13,
-      "chg_pct": -4.13,
+      "current": 0.02593,
+      "pnl_pct": 3.53,
+      "chg_pct": -3.53,
       "tp": 0.024133643065641013,
       "sl": 0.028939767700769243,
-      "tp_dist_pct": 6.35,
-      "sl_dist_pct": -12.3,
-      "age_min": 1728.4,
+      "tp_dist_pct": 6.93,
+      "sl_dist_pct": -11.61,
+      "age_min": 1738.1,
       "trail_armed": true
     },
     {
@@ -135,45 +135,18 @@
       "symbol": "WLFI/USDT",
       "side": "SHORT",
       "entry": 0.0072,
-      "current": 0.0075,
-      "pnl_pct": -4.17,
-      "chg_pct": 4.17,
+      "current": 0.0074,
+      "pnl_pct": -2.78,
+      "chg_pct": 2.78,
       "tp": 0.004878907402407539,
       "sl": 0.008940819448194345,
-      "tp_dist_pct": 34.95,
-      "sl_dist_pct": -19.21,
-      "age_min": 1698.6,
-      "trail_armed": false
-    },
-    {
-      "strategy": "Momentum-Break",
-      "strategy_full": "1UtA1u3v",
-      "symbol": "APE/USDT",
-      "side": "SHORT",
-      "entry": 0.0429,
-      "current": 0.049,
-      "pnl_pct": -14.22,
-      "chg_pct": 14.22,
-      "tp": 0.03546589507372063,
-      "sl": 0.048475578694709524,
-      "tp_dist_pct": 27.62,
-      "sl_dist_pct": 1.07,
-      "age_min": 846.5,
+      "tp_dist_pct": 34.07,
+      "sl_dist_pct": -20.82,
+      "age_min": 1708.3,
       "trail_armed": false
     }
   ],
   "recent_trades": [
-    {
-      "strategy": "Momentum-Break",
-      "symbol": "FARTCOIN/USDT",
-      "result": "WIN",
-      "pnl_pct": 3.341,
-      "entry": 0.05927,
-      "exit": 0.05729,
-      "chg_pct": -3.341,
-      "candles": 139,
-      "exit_reason": "tp"
-    },
     {
       "strategy": "Momentum-Break",
       "symbol": "BTC/USDT",
@@ -272,16 +245,27 @@
       "chg_pct": 0.12,
       "candles": 275,
       "exit_reason": "sl"
+    },
+    {
+      "strategy": "Momentum-Break",
+      "symbol": "APE/USDT",
+      "result": "LOSS",
+      "pnl_pct": -13.109,
+      "entry": 0.0429,
+      "exit": 0.048524,
+      "chg_pct": 13.109,
+      "candles": 170,
+      "exit_reason": "sl"
     }
   ],
   "tuner": {
-    "ts": 1796849723756,
-    "n": 12,
+    "ts": 1796850302107,
+    "n": 13,
     "overall": {
-      "n": 12,
-      "wr": 8.3,
-      "exp": -0.02107,
-      "tot": -0.253
+      "n": 13,
+      "wr": 7.7,
+      "exp": -0.02953,
+      "tot": -0.384
     },
     "sides": {
       "long": {
@@ -295,10 +279,10 @@
         "long_sum": -0.3329
       },
       "short": {
-        "n": 12,
-        "wr": 8.3,
-        "exp": -0.02107,
-        "tot": -0.253,
+        "n": 13,
+        "wr": 7.7,
+        "exp": -0.02953,
+        "tot": -0.384,
         "banned": false,
         "long_n": 612,
         "long_wr": 45.588235294117645,
@@ -309,13 +293,13 @@
       {
         "kind": "overall",
         "msg": "system is net negative",
-        "n": 12,
-        "exp": -0.02107
+        "n": 13,
+        "exp": -0.02953
       },
       {
         "kind": "insufficient_sample",
         "strategy": "Momentum-Break",
-        "n": 12,
+        "n": 13,
         "long_n": 0,
         "msg": "quarantine blocked: not negative in the long window"
       }
@@ -330,10 +314,10 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "widen",
@@ -344,17 +328,17 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "skip_quarantine",
         "strategy": "Momentum-Break",
-        "n": 12,
-        "wr": 8.3,
-        "exp": -0.02107,
+        "n": 13,
+        "wr": 7.7,
+        "exp": -0.02953,
         "long_n": 0,
         "long_wr": 0.0,
         "long_sum": 0.0,
@@ -369,10 +353,10 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "widen",
@@ -383,10 +367,10 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "widen",
@@ -397,10 +381,10 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "widen",
@@ -411,10 +395,10 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "widen",
@@ -425,10 +409,10 @@
         ],
         "to": [
           2.8,
-          2.5
+          2.0
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.26,
+        "sl_pct": 0.9
       },
       {
         "action": "widen",
@@ -439,10 +423,10 @@
         ],
         "to": [
           3.0,
-          3.0
+          2.0
         ],
-        "tp_pct": 1.11,
-        "sl_pct": 1.11
+        "tp_pct": 1.35,
+        "sl_pct": 0.9
       }
     ],
     "quarantined": [],
@@ -456,25 +440,25 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
       {
         "uid": "1UtA1u3v",
         "name": "Momentum-Break",
-        "n": 12,
-        "wr": 8.3,
-        "exp": -0.02107,
-        "tot": -0.253,
+        "n": 13,
+        "wr": 7.7,
+        "exp": -0.02953,
+        "tot": -0.384,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
@@ -486,10 +470,10 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
@@ -501,10 +485,10 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
@@ -516,10 +500,10 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
@@ -531,10 +515,10 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
@@ -546,10 +530,10 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 2.8,
-        "sl": 2.5,
-        "ap": 0.369,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.26,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       },
@@ -561,10 +545,10 @@
         "exp": 0.0,
         "tot": 0.0,
         "tp": 3.0,
-        "sl": 3.0,
-        "ap": 0.369,
-        "tp_pct": 1.11,
-        "sl_pct": 1.11,
+        "sl": 2.0,
+        "ap": 0.452,
+        "tp_pct": 1.35,
+        "sl_pct": 0.9,
         "src": "widen",
         "quarantined": false
       }
