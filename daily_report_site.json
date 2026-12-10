@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-10 19:25 UTC",
+  "date": "2026-12-10 19:35 UTC",
   "cash": 9968.63,
-  "equity": 10019.1,
-  "pnl": -22.21,
+  "equity": 10019.16,
+  "pnl": -22.27,
   "pnl_pct": -0.22,
   "open_positions": 2,
   "closed_trades": 13,
   "realized_usd": -25.51,
-  "unrealized_usd": 3.3,
-  "open_value_usd": 50.46,
-  "legacy_usd": 41.31,
+  "unrealized_usd": 3.24,
+  "open_value_usd": 50.53,
+  "legacy_usd": 41.43,
   "best_trade_usd": 4.03,
   "worst_trade_usd": -3.36,
   "sane_closed": 13,
@@ -119,14 +119,14 @@
       "symbol": "KAS/USDT",
       "side": "SHORT",
       "entry": 0.02688,
-      "current": 0.02471,
-      "pnl_pct": 8.07,
-      "chg_pct": -8.07,
+      "current": 0.02475,
+      "pnl_pct": 7.92,
+      "chg_pct": -7.92,
       "tp": 0.024133643065641013,
       "sl": 0.028939767700769243,
-      "tp_dist_pct": 2.33,
-      "sl_dist_pct": -17.12,
-      "age_min": 3078.3,
+      "tp_dist_pct": 2.49,
+      "sl_dist_pct": -16.93,
+      "age_min": 3088.2,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 32.24,
       "sl_dist_pct": -24.18,
-      "age_min": 3048.5,
+      "age_min": 3058.4,
       "trail_armed": false
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796930719059,
+    "ts": 1796931308053,
     "n": 13,
     "overall": {
       "n": 13,
