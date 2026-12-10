@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-10 04:52 UTC",
+  "date": "2026-12-10 04:57 UTC",
   "cash": 9968.63,
-  "equity": 10020.61,
-  "pnl": -23.72,
+  "equity": 10020.79,
+  "pnl": -23.9,
   "pnl_pct": -0.24,
   "open_positions": 2,
   "closed_trades": 13,
   "realized_usd": -25.51,
-  "unrealized_usd": 1.79,
-  "open_value_usd": 51.98,
-  "legacy_usd": 44.33,
+  "unrealized_usd": 1.61,
+  "open_value_usd": 52.16,
+  "legacy_usd": 44.69,
   "best_trade_usd": 4.03,
   "worst_trade_usd": -3.36,
   "sane_closed": 13,
@@ -126,7 +126,7 @@
       "sl": 0.028939767700769243,
       "tp_dist_pct": 4.8,
       "sl_dist_pct": -14.16,
-      "age_min": 2205.7,
+      "age_min": 2210.6,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "WLFI/USDT",
       "side": "SHORT",
       "entry": 0.0072,
-      "current": 0.0075,
-      "pnl_pct": -4.17,
-      "chg_pct": 4.17,
+      "current": 0.0076,
+      "pnl_pct": -5.56,
+      "chg_pct": 5.56,
       "tp": 0.004878907402407539,
       "sl": 0.008940819448194345,
-      "tp_dist_pct": 34.95,
-      "sl_dist_pct": -19.21,
-      "age_min": 2175.9,
+      "tp_dist_pct": 35.8,
+      "sl_dist_pct": -17.64,
+      "age_min": 2180.8,
       "trail_armed": false
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796878360644,
+    "ts": 1796878655732,
     "n": 13,
     "overall": {
       "n": 13,
