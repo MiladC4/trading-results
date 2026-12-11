@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11 06:18 UTC",
+  "date": "2026-12-11 06:23 UTC",
   "cash": 9968.63,
   "equity": 10017.75,
   "pnl": -20.86,
@@ -8,8 +8,8 @@
   "closed_trades": 13,
   "realized_usd": -25.51,
   "unrealized_usd": 4.65,
-  "open_value_usd": 49.12,
-  "legacy_usd": 38.61,
+  "open_value_usd": 49.11,
+  "legacy_usd": 38.6,
   "best_trade_usd": 4.03,
   "worst_trade_usd": -3.36,
   "sane_closed": 13,
@@ -119,14 +119,14 @@
       "symbol": "KAS/USDT",
       "side": "SHORT",
       "entry": 0.02688,
-      "current": 0.02465,
-      "pnl_pct": 8.3,
-      "chg_pct": -8.3,
+      "current": 0.02453,
+      "pnl_pct": 8.74,
+      "chg_pct": -8.74,
       "tp": 0.024133643065641013,
       "sl": 0.028939767700769243,
-      "tp_dist_pct": 2.09,
-      "sl_dist_pct": -17.4,
-      "age_min": 3731.2,
+      "tp_dist_pct": 1.62,
+      "sl_dist_pct": -17.98,
+      "age_min": 3736.2,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "WLFI/USDT",
       "side": "SHORT",
       "entry": 0.0072,
-      "current": 0.0065,
-      "pnl_pct": 9.72,
-      "chg_pct": -9.72,
+      "current": 0.0066,
+      "pnl_pct": 8.33,
+      "chg_pct": -8.33,
       "tp": 0.004878907402407539,
       "sl": 0.008940819448194345,
-      "tp_dist_pct": 24.94,
-      "sl_dist_pct": -37.55,
-      "age_min": 3701.4,
+      "tp_dist_pct": 26.08,
+      "sl_dist_pct": -35.47,
+      "age_min": 3706.4,
       "trail_armed": false
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1796969892418,
+    "ts": 1796970189944,
     "n": 13,
     "overall": {
       "n": 13,
