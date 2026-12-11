@@ -126,7 +126,7 @@
       "sl": 0.028939767700769243,
       "tp_dist_pct": 1.21,
       "sl_dist_pct": -18.46,
-      "age_min": 3383.3,
+      "age_min": 3383.5,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 28.25,
       "sl_dist_pct": -31.48,
-      "age_min": 3353.5,
+      "age_min": 3353.7,
       "trail_armed": false
     }
   ],
