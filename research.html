@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفترچه پژوهش معامله‌گر</title>
+<style>
+body{font-family:Vazirmatn,Tahoma;background:#0d1117;color:#e6e9f0;margin:0;padding:16px}
+h1{font-size:20px} h2{font-size:16px;color:#8fd0ff;margin:20px 0 8px} h3{font-size:14px;color:#c9d1d9;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #232c44;padding:6px 8px;text-align:right}
+th{background:#161d2e}
+.num{direction:ltr;text-align:left}
+.sub{color:#8b949e;font-size:11px}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.card{background:#161d2e;border:1px solid #232c44;border-radius:10px;padding:10px 14px;min-width:200px;font-size:13px}
+.card .sub{margin-top:4px}
+.panel{background:#161d2e;border:1px solid #232c44;border-radius:10px;padding:10px 14px;margin:10px 0}
+.li{font-size:12.5px;color:#c9d1d9;padding:2px 0;border-bottom:1px dashed #1c2436}
+.meta{color:#8b949e;font-size:12px;margin-bottom:12px}
+a{color:#58a6ff;text-decoration:none}
+.pos{color:#7ee2a8} .neg{color:#ff8a8a}
+</style></head><body>
+<h1>🧠 دفترچه پژوهش معامله‌گر</h1>
+<div class="meta">تولید: 2026-12-14 15:41 (تهران) | هدف: یافتن ۳ لبهٔ مستقل با EV مثبت زنده</div>
+<div class="cards">
+<div class="card"><b>اکوییتی کتاب</b><div class="big">۱٬۰۲۳٫۴۳ $</div></div>
+<div class="card"><b>معاملات بسته</b><div class="big">۱۲۳٫۰۰</div></div>
+<div class="card"><b>لبه‌های زنده</b><div class="big">۱</div><div class="sub">پامپ-فید (نازک — در پایش)</div></div>
+<div class="card"><b>فرضیه‌های تست‌شده</b><div class="big">۵٫۰۰</div></div>
+</div>
+<h2>فرضیه‌های ساختاری (میز تحقیق)</h2>
+<table><thead><tr><th>فرضیه / مکانیزم</th><th>مدل</th><th>n</th><th>avg%</th><th>WR%</th><th>OOS%</th><th>حکم</th></tr></thead>
+<tbody><tr><td><b>H5_climax_long</b><div class='sub'>کلیماکس حجمی روی ریزش = فروشندهٔ اجباری تمام شده</div></td><td>TP1.5xATR/SL1.0xATR</td><td class='num'>۱٬۸۲۷٫۰۰</td><td class='num'>-۰٫۲۵</td><td class='num'>۵۰٫۲۰</td><td class='num'>-۰٫۱۹</td><td style='color:#ff8a8a'>reject: net&lt;=0.05</td></tr><tr><td><b>H4_listing_fade</b><div class='sub'>لیستینگ تازه: پامپ اولیه قیمت‌گذاری اغراق‌شده → decay چندروزه</div></td><td>TP2.0xATR/SL1.5xATR</td><td class='num'>۹۵۸٫۰۰</td><td class='num'>۰٫۴۸</td><td class='num'>۴۷٫۶۰</td><td class='num'>-۰٫۰۴</td><td style='color:#ff8a8a'>reject: half-signs</td></tr><tr><td><b>H3_euphoria_fade</b><div class='sub'>وقتی حتی عقب‌مانده‌ها پامپ کردند (breadth&gt;75%) بازار آمادهٔ فید است</div></td><td>TP1.5xATR/SL1.0xATR</td><td class='num'>۵٬۳۵۳٫۰۰</td><td class='num'>۰٫۰۷</td><td class='num'>۴۹٫۱۰</td><td class='num'>-۰٫۰۴</td><td style='color:#ff8a8a'>reject: half-signs</td></tr><tr><td><b>H2_panic_long</b><div class='sub'>کمیتهٔ فروش در breadth&lt;15% اسکوییز می‌سازد — برگشت mean-reversion</div></td><td>TP2.0xATR/SL1.0xATR</td><td class='num'>۲۴٬۱۲۷٫۰۰</td><td class='num'>-۰٫۳۴</td><td class='num'>۳۷٫۰۰</td><td class='num'>-۰٫۳۶</td><td style='color:#ff8a8a'>reject: net&lt;=0.05</td></tr><tr><td><b>H1_session_fade</b><div class='sub'>خستگی حرکت پایان سشن آمریکا — پامپِ ۱۷-۱۹ UTC رو به تعطیلی نقدینگی فید می‌شود</div></td><td>TP1.5xATR/SL1.0xATR</td><td class='num'>۲٬۳۴۲٫۰۰</td><td class='num'>۰٫۱۶</td><td class='num'>۵۱٫۲۰</td><td class='num'>۰٫۱۴</td><td style='color:#ff8a8a'>reject: half-signs</td></tr></tbody></table>
+<div class="hint sub">حکم‌ها با معیارهای پیش‌ثبت‌شده داده می‌شوند (n≥۲۰۰، هر دو نیمهٔ زمانی مثبت، مستقل از یک ترید، OOS مثبت) — رد شدن با مدرک، خودش نتیجه است.</div>
+<h2>فرضیه‌های صف‌شدهٔ مغز (از کتاب معاملات)</h2>
+<div class="cards"><div class="card sub">هنوز فرضیه‌ای با شواهد کافی صف نشده — گارد نمونه محافظه‌کار است</div></div>
+<h2>دفترچه (۶ دور اخیر)</h2>
+<div class='panel'><h3>میز فرضیهٔ ساختاری — 2026-12-14 15:14:38 UTC</h3><div class='li'>H1_session_fade [TP1.5xATR/SL1.0xATR] → reject: half-signs | n=2342 avg=0.163% wr=51.2% h1=-1.379 h2=1.705 ex1=0.155 oos=0.14</div><div class='li'>H2_panic_long [TP2.0xATR/SL1.0xATR] → reject: net&lt;=0.05 | n=24127 avg=-0.338% wr=37.0% h1=-1.64 h2=0.964 ex1=-0.34 oos=-0.359</div><div class='li'>H3_euphoria_fade [TP1.5xATR/SL1.0xATR] → reject: half-signs | n=5353 avg=0.07% wr=49.1% h1=-2.035 h2=2.175 ex1=0.065 oos=-0.044</div><div class='li'>H4_listing_fade [TP2.0xATR/SL1.5xATR] → reject: half-signs | n=958 avg=0.479% wr=47.6% h1=-4.989 h2=5.947 ex1=0.441 oos=-0.042</div><div class='li'>H5_climax_long [TP1.5xATR/SL1.0xATR] → reject: net&lt;=0.05 | n=1827 avg=-0.253% wr=50.2% h1=-1.333 h2=0.826 ex1=-0.26 oos=-0.193</div></div><div class='panel'><h3>2026-12-14 14:22:19 UTC</h3><div class='li'>کتاب: eq=1013.85 | بسته‌شده=122 | sim پایه ۳۰روزه: n=178 sum=4.21 wr=37.6%</div><div class='li'>یافته‌های کتاب: coin=MON/USDT n=10 avg=-5.385; hold=1-3ساعت n=62 avg=-0.581; coin=PIEVERSE/USDT n=15 avg=-0.575</div><div class='li'>پایش (زیر گارد): hour=20 n=14 sum=-45.41; hour=17 n=13 sum=-15.93</div><div class='li'>پچ‌ها: cooldown:longer→no (+0.0%)</div><div class='li'>صف‌شده: —</div></div><div class='panel'><h3>2026-12-14 14:12:50 UTC</h3><div class='li'>کتاب: eq=1015.18 | بسته‌شده=121 | sim پایه ۳۰روزه: n=178 sum=4.21 wr=37.6%</div><div class='li'>یافته‌های کتاب: coin=MON/USDT n=10 avg=-5.385; hold=1-3ساعت n=62 avg=-0.581; coin=PIEVERSE/USDT n=15 avg=-0.575</div><div class='li'>پچ‌ها: cooldown:longer→no (+0.0%)</div><div class='li'>صف‌شده: —</div></div>
+<p class="meta">هر یکشنبه ۰۶:۰۰ میز فرضیه می‌چرخد • هر شب ۰۴:۴۰ کتاب کالبدشکافی می‌شود • جمع‌بندی هفتگی در تلگرام</p>
+</body></html>
