@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-15 20:32 UTC",
+  "date": "2026-12-15 20:40 UTC",
   "cash": 9911.17,
-  "equity": 9968.7,
-  "pnl": 23.82,
+  "equity": 9968.8,
+  "pnl": 23.72,
   "pnl_pct": 0.24,
   "open_positions": 2,
   "closed_trades": 28,
   "realized_usd": 19.24,
-  "unrealized_usd": 4.58,
-  "open_value_usd": 57.53,
-  "legacy_usd": -55.12,
+  "unrealized_usd": 4.48,
+  "open_value_usd": 57.64,
+  "legacy_usd": -54.92,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.41,
   "sane_closed": 28,
@@ -126,7 +126,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 22.56,
       "sl_dist_pct": -41.92,
-      "age_min": 10315.8,
+      "age_min": 10323.2,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.05115959089434099,
       "tp_dist_pct": 2.61,
       "sl_dist_pct": -13.18,
-      "age_min": 1853.6,
+      "age_min": 1860.9,
       "trail_armed": true
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1797366758394,
+    "ts": 1797367196290,
     "n": 28,
     "overall": {
       "n": 28,
