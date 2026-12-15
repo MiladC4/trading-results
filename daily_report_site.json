@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-15 13:40 UTC",
+  "date": "2026-12-15 13:47 UTC",
   "cash": 9911.17,
-  "equity": 9969.11,
-  "pnl": 23.41,
+  "equity": 9969.31,
+  "pnl": 23.21,
   "pnl_pct": 0.23,
   "open_positions": 2,
   "closed_trades": 28,
   "realized_usd": 19.24,
-  "unrealized_usd": 4.18,
-  "open_value_usd": 57.94,
-  "legacy_usd": -54.3,
+  "unrealized_usd": 3.97,
+  "open_value_usd": 58.15,
+  "legacy_usd": -53.89,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.41,
   "sane_closed": 28,
@@ -126,7 +126,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 22.56,
       "sl_dist_pct": -41.92,
-      "age_min": 9903.6,
+      "age_min": 9910.8,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "APE/USDT",
       "side": "SHORT",
       "entry": 0.0481,
-      "current": 0.0456,
-      "pnl_pct": 5.2,
-      "chg_pct": -5.2,
+      "current": 0.0458,
+      "pnl_pct": 4.78,
+      "chg_pct": -4.78,
       "tp": 0.04402054547421201,
       "sl": 0.05115959089434099,
-      "tp_dist_pct": 3.46,
-      "sl_dist_pct": -12.19,
-      "age_min": 1441.3,
+      "tp_dist_pct": 3.89,
+      "sl_dist_pct": -11.7,
+      "age_min": 1448.5,
       "trail_armed": true
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1797342026176,
+    "ts": 1797342458563,
     "n": 28,
     "overall": {
       "n": 28,
