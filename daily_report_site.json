@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-15 02:25 UTC",
-  "cash": 9704.42,
-  "equity": 9970.11,
-  "pnl": 22.66,
+  "date": "2026-12-15 02:33 UTC",
+  "cash": 9828.05,
+  "equity": 9969.97,
+  "pnl": 22.65,
   "pnl_pct": 0.23,
-  "open_positions": 4,
-  "closed_trades": 26,
-  "realized_usd": 15.32,
-  "unrealized_usd": 7.35,
-  "open_value_usd": 265.69,
-  "legacy_usd": -52.55,
+  "open_positions": 3,
+  "closed_trades": 27,
+  "realized_usd": 19.34,
+  "unrealized_usd": 3.32,
+  "open_value_usd": 141.92,
+  "legacy_usd": -52.69,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.41,
-  "sane_closed": 26,
+  "sane_closed": 27,
   "dollar_window_note": "\u0627\u0639\u062f\u0627\u062f \u062f\u0644\u0627\u0631\u06cc (\u0633\u0648\u062f \u062a\u062d\u0642\u0642\u200c\u06cc\u0627\u0641\u062a\u0647\u060c \u0628\u0647\u062a\u0631\u06cc\u0646/\u0628\u062f\u062a\u0631\u06cc\u0646 \u0627\u0633\u062a\u0631\u0627\u062a\u0698\u06cc\u060c PnL \u0631\u0648\u0632) \u0641\u0642\u0637 \u0631\u0648\u06cc \u0645\u0639\u0627\u0645\u0644\u0627\u062a \u067e\u0633 \u0627\u0632 \u0641\u06cc\u06a9\u0633 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af (\u06f2\u06f0\u06f2\u06f6-\u06f1\u06f0-\u06f2\u06f2) \u0645\u062d\u0627\u0633\u0628\u0647 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f \u2014 0 \u0645\u0639\u0627\u0645\u0644\u0647\u0654 \u06f1\u06f0-\u06f2\u06f0 \u062f\u0631 \u062f\u0648\u0631\u0647\u0654 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af \u062e\u0631\u0627\u0628 \u0628\u0648\u062f\u0646\u062f (notional \u062a\u0627 $\u06f1\u06f1M \u063a\u0644\u0637) \u0648 \u062f\u0631\u0635\u062f\u0634\u0627\u0646 \u0635\u0627\u062f\u0642\u0627\u0646\u0647 \u062f\u0631 \u0648\u06cc\u0646\u200c\u0631\u06cc\u062a \u0648 \u062a\u0639\u062f\u0627\u062f \u0645\u06cc\u200c\u0645\u0627\u0646\u062f \u0627\u0645\u0627 \u062f\u0644\u0627\u0631\u0634\u0627\u0646 \u0642\u0627\u0628\u0644 \u0645\u062d\u0627\u0633\u0628\u0647 \u0646\u06cc\u0633\u062a. Equity = cash + \u0627\u0631\u0632\u0634 \u0628\u0627\u0632\u0627\u0631 \u067e\u0648\u0632\u06cc\u0634\u0646\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0627\u0633\u062a \u0648 \u0628\u0647 \u0647\u0631 \u062f\u0648 \u062f\u0648\u0631\u0647 \u0645\u0631\u0628\u0648\u0637 \u0627\u0633\u062a.",
   "reset_closes_excluded": 0,
-  "win_rate": 46.2,
-  "avg_win": 4.382,
+  "win_rate": 48.1,
+  "avg_win": 4.287,
   "avg_loss": -3.092,
   "reset_at": 1796738357436,
   "reset_note": "clean reset 2026-12-08: audit found pre-reset entries were filled on STALE candles (16/16 sampled 7min-49.7h old, phantom fills up to +-9% vs real LBank range) and truncated candle snapshots (59% mismatch); freshness gate (>15min) + closed-only candle store are active from this timestamp. Old book: equity $9,685.05 (= 10000 - 374.2 legacy + 59.24 post-sizing-fix) - archived in backups/ and below.",
@@ -126,7 +126,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 22.56,
       "sl_dist_pct": -41.92,
-      "age_min": 9228.5,
+      "age_min": 9236.1,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "APE/USDT",
       "side": "SHORT",
       "entry": 0.0481,
-      "current": 0.0465,
-      "pnl_pct": 3.33,
-      "chg_pct": -3.33,
+      "current": 0.0466,
+      "pnl_pct": 3.12,
+      "chg_pct": -3.12,
       "tp": 0.04402054547421201,
       "sl": 0.05115959089434099,
-      "tp_dist_pct": 5.33,
-      "sl_dist_pct": -10.02,
-      "age_min": 766.2,
+      "tp_dist_pct": 5.54,
+      "sl_dist_pct": -9.78,
+      "age_min": 773.9,
       "trail_armed": true
     },
     {
@@ -151,45 +151,18 @@
       "symbol": "GRASS/USDT",
       "side": "SHORT",
       "entry": 0.2998,
-      "current": 0.2995,
-      "pnl_pct": 0.1,
-      "chg_pct": -0.1,
+      "current": 0.2992,
+      "pnl_pct": 0.2,
+      "chg_pct": -0.2,
       "tp": 0.28475670650632734,
       "sl": 0.3110824701202545,
-      "tp_dist_pct": 4.92,
-      "sl_dist_pct": -3.87,
-      "age_min": 498.5,
+      "tp_dist_pct": 4.83,
+      "sl_dist_pct": -3.97,
+      "age_min": 506.1,
       "trail_armed": false
-    },
-    {
-      "strategy": "Momentum-Break",
-      "strategy_full": "1UtA1u3v",
-      "symbol": "NEO/USDT",
-      "side": "SHORT",
-      "entry": 1.308,
-      "current": 1.267,
-      "pnl_pct": 3.13,
-      "chg_pct": -3.13,
-      "tp": 1.2653112708415026,
-      "sl": 1.3400165468688732,
-      "tp_dist_pct": 0.13,
-      "sl_dist_pct": -5.76,
-      "age_min": 498.6,
-      "trail_armed": true
     }
   ],
   "recent_trades": [
-    {
-      "strategy": "Momentum-Break",
-      "symbol": "NEO/USDT",
-      "result": "WIN",
-      "pnl_pct": 1.998,
-      "entry": 1.338,
-      "exit": 1.311267,
-      "chg_pct": -1.998,
-      "candles": 70,
-      "exit_reason": "tp"
-    },
     {
       "strategy": "Momentum-Break",
       "symbol": "SENT/USDT",
@@ -288,16 +261,27 @@
       "chg_pct": -5.365,
       "candles": 98,
       "exit_reason": "tp"
+    },
+    {
+      "strategy": "Momentum-Break",
+      "symbol": "NEO/USDT",
+      "result": "WIN",
+      "pnl_pct": 3.142,
+      "entry": 1.308,
+      "exit": 1.266903,
+      "chg_pct": -3.142,
+      "candles": 100,
+      "exit_reason": "tp"
     }
   ],
   "tuner": {
-    "ts": 1797301516783,
-    "n": 26,
+    "ts": 1797301976396,
+    "n": 27,
     "overall": {
-      "n": 26,
-      "wr": 46.2,
-      "exp": 0.00358,
-      "tot": 0.093
+      "n": 27,
+      "wr": 48.1,
+      "exp": 0.00461,
+      "tot": 0.124
     },
     "sides": {
       "long": {
@@ -311,10 +295,10 @@
         "long_sum": -0.3329
       },
       "short": {
-        "n": 26,
-        "wr": 46.2,
-        "exp": 0.00358,
-        "tot": 0.093,
+        "n": 27,
+        "wr": 48.1,
+        "exp": 0.00461,
+        "tot": 0.124,
         "banned": false,
         "long_n": 612,
         "long_wr": 45.588235294117645,
@@ -334,8 +318,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -348,8 +332,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -362,8 +346,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -376,8 +360,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -390,8 +374,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -404,8 +388,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -418,8 +402,8 @@
           2.8,
           2.0
         ],
-        "tp_pct": 1.14,
-        "sl_pct": 0.82
+        "tp_pct": 1.13,
+        "sl_pct": 0.81
       },
       {
         "action": "widen",
@@ -432,8 +416,8 @@
           3.0,
           2.0
         ],
-        "tp_pct": 1.23,
-        "sl_pct": 0.82
+        "tp_pct": 1.21,
+        "sl_pct": 0.81
       }
     ],
     "quarantined": [],
@@ -448,24 +432,24 @@
         "tot": 0.0,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
       {
         "uid": "1UtA1u3v",
         "name": "Momentum-Break",
-        "n": 26,
-        "wr": 46.2,
-        "exp": 0.00358,
-        "tot": 0.093,
+        "n": 27,
+        "wr": 48.1,
+        "exp": 0.00461,
+        "tot": 0.124,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
@@ -478,9 +462,9 @@
         "tot": 0.0,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
@@ -493,9 +477,9 @@
         "tot": 0.0,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
@@ -508,9 +492,9 @@
         "tot": 0.0,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
@@ -523,9 +507,9 @@
         "tot": 0.0,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
@@ -538,9 +522,9 @@
         "tot": 0.0,
         "tp": 2.8,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.14,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.13,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       },
@@ -553,9 +537,9 @@
         "tot": 0.0,
         "tp": 3.0,
         "sl": 2.0,
-        "ap": 0.408,
-        "tp_pct": 1.23,
-        "sl_pct": 0.82,
+        "ap": 0.403,
+        "tp_pct": 1.21,
+        "sl_pct": 0.81,
         "src": "widen",
         "quarantined": false
       }
@@ -572,6 +556,17 @@
       "net": 8.18,
       "avg": 4.09,
       "avg_pct": 7.18
+    },
+    {
+      "symbol": "NEO/USDT",
+      "n": 2,
+      "wins": 2,
+      "losses": 0,
+      "gross_win": 7.95,
+      "gross_loss": 0.0,
+      "net": 7.95,
+      "avg": 3.98,
+      "avg_pct": 2.57
     },
     {
       "symbol": "SENT/USDT",
@@ -660,17 +655,6 @@
       "net": 3.96,
       "avg": 3.96,
       "avg_pct": 2.3
-    },
-    {
-      "symbol": "COMP/USDT",
-      "n": 1,
-      "wins": 1,
-      "losses": 0,
-      "gross_win": 3.95,
-      "gross_loss": 0.0,
-      "net": 3.95,
-      "avg": 3.95,
-      "avg_pct": 2.1
     }
   ]
 }
