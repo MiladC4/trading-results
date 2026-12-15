@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 12:40 UTC",
+  "date": "2026-12-15 12:47 UTC",
   "cash": 9911.17,
   "equity": 9969.49,
   "pnl": 23.03,
@@ -126,7 +126,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 23.77,
       "sl_dist_pct": -39.7,
-      "age_min": 9843.1,
+      "age_min": 9850.8,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "APE/USDT",
       "side": "SHORT",
       "entry": 0.0481,
-      "current": 0.0457,
-      "pnl_pct": 4.99,
-      "chg_pct": -4.99,
+      "current": 0.0458,
+      "pnl_pct": 4.78,
+      "chg_pct": -4.78,
       "tp": 0.04402054547421201,
       "sl": 0.05115959089434099,
-      "tp_dist_pct": 3.67,
-      "sl_dist_pct": -11.95,
-      "age_min": 1380.8,
+      "tp_dist_pct": 3.89,
+      "sl_dist_pct": -11.7,
+      "age_min": 1388.5,
       "trail_armed": true
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1797338392503,
+    "ts": 1797338854567,
     "n": 28,
     "overall": {
       "n": 28,
