@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-15 02:18 UTC",
+  "date": "2026-12-15 02:25 UTC",
   "cash": 9704.42,
-  "equity": 9970.24,
-  "pnl": 22.54,
+  "equity": 9970.11,
+  "pnl": 22.66,
   "pnl_pct": 0.23,
   "open_positions": 4,
   "closed_trades": 26,
   "realized_usd": 15.32,
-  "unrealized_usd": 7.22,
-  "open_value_usd": 265.81,
-  "legacy_usd": -52.3,
+  "unrealized_usd": 7.35,
+  "open_value_usd": 265.69,
+  "legacy_usd": -52.55,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.41,
   "sane_closed": 26,
@@ -126,7 +126,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 22.56,
       "sl_dist_pct": -41.92,
-      "age_min": 9221.0,
+      "age_min": 9228.5,
       "trail_armed": true
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.05115959089434099,
       "tp_dist_pct": 5.33,
       "sl_dist_pct": -10.02,
-      "age_min": 758.7,
+      "age_min": 766.2,
       "trail_armed": true
     },
     {
@@ -151,14 +151,14 @@
       "symbol": "GRASS/USDT",
       "side": "SHORT",
       "entry": 0.2998,
-      "current": 0.3003,
-      "pnl_pct": -0.17,
-      "chg_pct": 0.17,
+      "current": 0.2995,
+      "pnl_pct": 0.1,
+      "chg_pct": -0.1,
       "tp": 0.28475670650632734,
       "sl": 0.3110824701202545,
-      "tp_dist_pct": 5.18,
-      "sl_dist_pct": -3.59,
-      "age_min": 491.0,
+      "tp_dist_pct": 4.92,
+      "sl_dist_pct": -3.87,
+      "age_min": 498.5,
       "trail_armed": false
     },
     {
@@ -167,14 +167,14 @@
       "symbol": "NEO/USDT",
       "side": "SHORT",
       "entry": 1.308,
-      "current": 1.266,
-      "pnl_pct": 3.21,
-      "chg_pct": -3.21,
+      "current": 1.267,
+      "pnl_pct": 3.13,
+      "chg_pct": -3.13,
       "tp": 1.2653112708415026,
       "sl": 1.3400165468688732,
-      "tp_dist_pct": 0.05,
-      "sl_dist_pct": -5.85,
-      "age_min": 491.1,
+      "tp_dist_pct": 0.13,
+      "sl_dist_pct": -5.76,
+      "age_min": 498.6,
       "trail_armed": true
     }
   ],
@@ -291,7 +291,7 @@
     }
   ],
   "tuner": {
-    "ts": 1797301069553,
+    "ts": 1797301516783,
     "n": 26,
     "overall": {
       "n": 26,
