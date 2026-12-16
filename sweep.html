@@ -64,7 +64,7 @@ const PP=20;
 function fa2(n){return n==null?'—':(+n).toLocaleString('en-US',{maximumFractionDigits:8})}
 function tehran(ts){const d=new Date(ts+3.5*3600*1000);
   return d.toISOString().slice(0,16).replace('T',' ')}
-const RES={tp:'✅',sl:'❌',rebound:'➖',open:'⏳'};
+const RES={tp:'✅',sl:'❌',rebound:'●',open:'⏳'};
 function render(){
 const tb=document.getElementById('tb');
 if(!SIGS.length){tb.innerHTML='<tr><td colspan="9" class="empty">هنوز سیگنالی ثبت نشده — به‌محض صدور سویپ معتبر اینجا می‌آید</td></tr>';
