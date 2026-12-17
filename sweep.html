@@ -60,7 +60,7 @@
     <thead><tr>
       <th>تاریخ — ساعت (تهران)</th><th>جهت</th><th>کوین</th><th>قیمت ورود</th>
       <th>TP1</th><th>حدضرر</th>
-      <th>قیمت لحظه‌ای</th><th>٪ تغییر</th><th>نتیجه</th>
+      <th>قیمت لحظه‌ای</th><th>٪ تغییر</th><th>نتیجه</th><th>کندل تا نتیجه</th>
     </tr></thead>
     <tbody id="tb"></tbody>
   </table>
@@ -128,6 +128,12 @@ function stats(){
     dd('اوج سود قبل از ضرر — شرت',mfeL(-1),'بیشترین سودی که قبل از خوردن حدضرر دید و از دست رفت')+
     dd('اوج سود قبل از ضرر — کل',mfeL(null),'میانگین سود ازدست‌رفته قبل از حدضرر')+
     dd('DD خنثی ● (میانگین)',maeR,'بیشترین افت تا رسیدن نهایی به TP1 بعد از حدضرر');
+  // میانگین کندل ۱ساعته تا نتیجه
+  const barsAvg=r=>avg(SIGS.filter(s=>s.result===r&&s.bars!=null).map(s=>s.bars));
+  document.getElementById('stats').innerHTML+=
+    box('میانگین کندل تا نتیجه — موفق',barsAvg('tp')==null?'—':barsAvg('tp')+' candle','pos','میانگین کندل ۱ساعته از ورود تا TP1')+
+    box('میانگین کندل تا نتیجه — ناموفق',barsAvg('sl')==null?'—':barsAvg('sl')+' candle','neg','میانگین کندل ۱ساعته از ورود تا حدضرر')+
+    box('میانگین کندل تا نتیجه — خنثی',barsAvg('rebound')==null?'—':barsAvg('rebound')+' candle','rb','میانگین کندل تا TP1 بعد از حدضرر');
   // روند بازار: سهم لانگ/شرت در سیگنال‌های اخیر (بر اساس زمان صدور)
   const sorted=SIGS.slice().sort((a,b)=>b.ts-a.ts);
   const tr=[20,30,50].map(N=>{
@@ -141,7 +147,7 @@ function stats(){
 }
 function render(){
 const tb=document.getElementById('tb');
-if(!SIGS.length){tb.innerHTML='<tr><td colspan="9" class="empty">هنوز سیگنالی ثبت نشده — به‌محض صدور سویپ معتبر اینجا می‌آید</td></tr>';
+if(!SIGS.length){tb.innerHTML='<tr><td colspan="10" class="empty">هنوز سیگنالی ثبت نشده — به‌محض صدور سویپ معتبر اینجا می‌آید</td></tr>';
   document.getElementById('pg').textContent='';return}
 const max=Math.max(0,Math.ceil(SIGS.length/PP)-1);
 PAGE=Math.min(PAGE,max);
@@ -164,7 +170,8 @@ tb.innerHTML=rows.map(s=>{
     '<td class="num">'+fa2(s.now)+'</td>'+
     '<td class="'+pctCls+' num">'+pctTxt+'</td>'+
     '<td class="'+rCls+'" title="'+rTip+'">'+rIcon+'</td>'+
-  '</tr>'}).join('');
+    '<td class="num">'+(s.bars==null?'—':s.bars)+'</td>'+
+    '</tr>'}).join('');
   document.getElementById('pg').textContent='صفحه '+(PAGE+1)+' از '+(max+1)+
      ' — کل '+SIGS.length+' سیگنال';
   document.getElementById('prev').disabled=PAGE===0;
