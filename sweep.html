@@ -86,12 +86,16 @@ function stats(){
   const ntp=n('tp'),nsl=n('sl'),nrb=n('rebound'),nop=n('open');
   const wr=ntp+nsl>0?Math.round(ntp/(ntp+nsl)*100):null;
   const wrCls=wr==null?'':(wr>=50?'pos':'neg');
-  // PnL٪ ساده: هر سیگنال ±۱R (فاصلهٔ ورود تا حدضرر)؛ خنثی و باز حذف
-  let pnl=0;
+  // PnL٪ واقعی: هر برد +فاصلهٔ حدضرر خودش، هر باخت −همان؛ خنثی و باز حذف
+  let pnl=0; const wpct=[],lpct=[];
   SIGS.forEach(s=>{if(s.result!=='tp'&&s.result!=='sl')return;
     const risk=s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
-    pnl+=s.result==='tp'?risk:-risk});
+    if(s.result==='tp'){pnl+=risk;wpct.push(risk)}else{pnl-=risk;lpct.push(risk)}});
   pnl=Math.round(pnl*10)/10;
+  const avgW=wpct.length?Math.round(wpct.reduce((a,b)=>a+b,0)/wpct.length*100)/100:null;
+  const avgL=lpct.length?Math.round(lpct.reduce((a,b)=>a+b,0)/lpct.length*100)/100:null;
+  const mxW=wpct.length?Math.max(...wpct):null,mxL=lpct.length?Math.max(...lpct):null;
+  const Ereal=(wpct.length+lpct.length)?Math.round(pnl/(wpct.length+lpct.length)*100)/100:null;
   // وین‌ریت به تفکیک جهت
   const wrd=d=>{const w=SIGS.filter(s=>s.dir===d&&s.result==='tp').length,
     l=SIGS.filter(s=>s.dir===d&&s.result==='sl').length;
@@ -110,7 +114,13 @@ function stats(){
     box('● خنثی (برگشت)',nrb,'rb')+
     box('⏳ در جریان',nop)+
     box('وین‌ریت (بدون خنثی)',wr==null?'—':wr+'٪',wrCls)+
-    box('PnL جمعی (٪ ساده)',(pnl>0?'+':'')+pnl+'٪',pnl>=0?'pos':'neg')+
+    box('PnL جمعی (مجموع ٪ واقعی)',(pnl>0?'+':'')+pnl+'٪',pnl>=0?'pos':'neg','هر برد +فاصلهٔ حدضرر خودش، هر باخت −همان؛ خنثی حساب نمی‌شود')+
+    box('میانگین ٪ هر معاملهٔ بسته‌شده',Ereal==null?'—':(Ereal>=0?'+':'')+Ereal+'٪',Ereal==null?'':(Ereal>=0?'pos':'neg'),'PnL ÷ تعداد معاملات بسته‌شده — سود و ضرر واقعی هر کدام')+
+    box('میانگین سود هر برد',avgW==null?'—':'+'+avgW+'٪','pos','بین بردها متغیر است: حداقل تا حداکثر')+
+    box('میانگین ضرر هر باخت',avgL==null?'—':'-'+avgL+'٪','neg','فاصلهٔ حدضرر هر سیگنال')+
+    box('بزرگ‌ترین برد',mxW==null?'—':'+'+mxW.toFixed(2)+'٪','pos')+
+    box('بزرگ‌ترین باخت',mxL==null?'—':'-'+mxL.toFixed(2)+'٪','neg')+
+    box('امید ریاضی (R نرمال‌شده)',E==null?'—':(E>=0?'+':'')+E.toFixed(2)+'R',E==null?'':(E>=0?'pos':'neg'),'فرض برد=باخت=1R — فقط برای مقایسهٔ پایدار در طول زمان')+
     box('وین‌ریت لانگ',wrd(1))+
     box('وین‌ریت شرت',wrd(-1))+
     box('وین‌ریت ۷ روز اخیر',wr7)+
