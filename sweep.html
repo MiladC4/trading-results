@@ -77,6 +77,54 @@ function fa2(n){return n==null?'—':(+n).toLocaleString('en-US',{maximumFractio
 function tehran(ts){const d=new Date(ts+3.5*3600*1000);
   return d.toISOString().slice(0,16).replace('T',' ')}
 const RES={tp:'✅',sl:'❌',rebound:'●',open:'⏳'};
+function box(l,v,cls){return '<div class="box"><div class="v '+(cls||'')+'">'+v+
+  '</div><div class="l">'+l+'</div></div>'}
+function stats(){
+  if(!SIGS.length)return;
+  const n=r=>SIGS.filter(s=>s.result===r).length;
+  const ntp=n('tp'),nsl=n('sl'),nrb=n('rebound'),nop=n('open');
+  const wr=ntp+nsl>0?Math.round(ntp/(ntp+nsl)*100):null;
+  const wrCls=wr==null?'':(wr>=50?'pos':'neg');
+  // PnL٪ ساده: هر سیگنال ±۱R (فاصلهٔ ورود تا حدضرر)؛ خنثی و باز حذف
+  let pnl=0;
+  SIGS.forEach(s=>{if(s.result!=='tp'&&s.result!=='sl')return;
+    const risk=s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
+    pnl+=s.result==='tp'?risk:-risk});
+  pnl=Math.round(pnl*10)/10;
+  // وین‌ریت به تفکیک جهت
+  const wrd=d=>{const w=SIGS.filter(s=>s.dir===d&&s.result==='tp').length,
+    l=SIGS.filter(s=>s.dir===d&&s.result==='sl').length;
+    return w+l>0?Math.round(w/(w+l)*100)+'٪ ('+(w+l)+')':'—'};
+  // وین‌ریت ۷ روز اخیر
+  const wk=SIGS.filter(s=>s.ts>Date.now()-7*86400e3&&(s.result==='tp'||s.result==='sl'));
+  const wr7=wk.length?Math.round(wk.filter(s=>s.result==='tp').length/wk.length*100)+'٪ ('+wk.length+')':'—';
+  // سیگنال‌های باز
+  const op=SIGS.filter(s=>s.result==='open'&&s.pct!=null);
+  const opAvg=op.length?Math.round(op.reduce((a,s)=>a+s.pct,0)/op.length*10)/10:null;
+  const opCls=opAvg==null?'':(opAvg>=0?'pos':'neg');
+  document.getElementById('stats').innerHTML=
+    box('کل سیگنال‌ها',SIGS.length)+
+    box('✅ موفق (TP1)',ntp,'pos')+
+    box('❌ ناموفق (حدضرر)',nsl,'neg')+
+    box('● خنثی (برگشت)',nrb,'rb')+
+    box('⏳ در جریان',nop)+
+    box('وین‌ریت (بدون خنثی)',wr==null?'—':wr+'٪',wrCls)+
+    box('PnL جمعی (٪ ساده)',(pnl>0?'+':'')+pnl+'٪',pnl>=0?'pos':'neg')+
+    box('وین‌ریت لانگ',wrd(1))+
+    box('وین‌ریت شرت',wrd(-1))+
+    box('وین‌ریت ۷ روز اخیر',wr7)+
+    box('باز: میانگین ٪ لحظه‌ای',op.length?(opAvg>0?'+':'')+opAvg+'٪ ('+op.length+')':'—',opCls);
+  // روند بازار: سهم لانگ/شرت در سیگنال‌های اخیر (بر اساس زمان صدور)
+  const sorted=SIGS.slice().sort((a,b)=>b.ts-a.ts);
+  const tr=[20,30,50].map(N=>{
+    const seg=sorted.slice(0,N);
+    if(!seg.length)return'';
+    const lg=Math.round(seg.filter(s=>s.dir===1).length/seg.length*100);
+    return '<div class="chip">آخرین '+seg.length+' سیگنال: <b class="lg">'+lg+'٪ لانگ</b> / <b class="sh">'+(100-lg)+'٪ شرت</b></div>';
+  }).join('');
+  document.getElementById('trend').innerHTML=tr+
+    '<div class="chip">↑ ↑ سهم لانگِ در حال رشد = بازگشت بازار از نزولی به صعودی (و برعکس)</div>';
+}
 function render(){
 const tb=document.getElementById('tb');
 if(!SIGS.length){tb.innerHTML='<tr><td colspan="9" class="empty">هنوز سیگنالی ثبت نشده — به‌محض صدور سویپ معتبر اینجا می‌آید</td></tr>';
@@ -118,6 +166,7 @@ async function load(){
       u.toISOString().slice(11,16)+' تهران — هر ۵ دقیقه';
   }catch(e){SIGS=[]}
   render();
+  stats();
 }
 document.getElementById('prev').onclick=()=>{PAGE--;render()};
 document.getElementById('next').onclick=()=>{PAGE++;render()};
