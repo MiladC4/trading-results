@@ -86,6 +86,7 @@ function stats(){
   const ntp=n('tp'),nsl=n('sl'),nrb=n('rebound'),nop=n('open');
   const wr=ntp+nsl>0?Math.round(ntp/(ntp+nsl)*100):null;
   const wrCls=wr==null?'':(wr>=50?'pos':'neg');
+  const E=ntp+nsl>0?(ntp-nsl)/(ntp+nsl):null;  // زودتر تعریف — TDZ
   // PnL٪ واقعی: هر برد +فاصلهٔ حدضرر خودش، هر باخت −همان؛ خنثی و باز حذف
   let pnl=0; const wpct=[],lpct=[];
   SIGS.forEach(s=>{if(s.result!=='tp'&&s.result!=='sl')return;
@@ -156,8 +157,6 @@ function stats(){
     if(t>l)cw++;else cL++;
   });
   const cwr=cw+cL>0?Math.round(cw/(cw+cL)*100):null;
-  // امید ریاضی هر سیگنال (R، بدون خنثی)
-  const E=ntp+nsl>0?(ntp-nsl)/(ntp+nsl):null;
   // حداکثر باخت متوالی
   let mxStreak=0,cStreak=0;
   SIGS.slice().sort((a,b)=>a.ts-b.ts).forEach(s=>{
