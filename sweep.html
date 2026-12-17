@@ -143,9 +143,9 @@ function stats(){
   // میانگین کندل ۱ساعته تا نتیجه
   const barsAvg=r=>avg(SIGS.filter(s=>s.result===r&&s.bars!=null).map(s=>s.bars));
   document.getElementById('stats').innerHTML+=
-    box('میانگین کندل تا نتیجه — موفق',barsAvg('tp')==null?'—':barsAvg('tp')+' candle','pos','میانگین کندل ۱ساعته از ورود تا TP1')+
-    box('میانگین کندل تا نتیجه — ناموفق',barsAvg('sl')==null?'—':barsAvg('sl')+' candle','neg','میانگین کندل ۱ساعته از ورود تا حدضرر')+
-    box('میانگین کندل تا نتیجه — خنثی',barsAvg('rebound')==null?'—':barsAvg('rebound')+' candle','rb','میانگین کندل تا TP1 بعد از حدضرر');
+    box('میانگین کندل تا نتیجه — موفق',barsAvg('tp')==null?'—':barsAvg('tp')+' کندل','pos','میانگین کندل ۱ساعته از ورود تا TP1')+
+    box('میانگین کندل تا نتیجه — ناموفق',barsAvg('sl')==null?'—':barsAvg('sl')+' کندل','neg','میانگین کندل ۱ساعته از ورود تا حدضرر')+
+    box('میانگین کندل تا نتیجه — خنثی',barsAvg('rebound')==null?'—':barsAvg('rebound')+' کندل','rb','میانگین کندل تا TP1 بعد از حدضرر');
   // خوشه‌های ساعتی: سیگنال‌های هم‌ساعت یک شرط‌اند نه چند شرط مستقل
   const cl={};
   SIGS.forEach(s=>{(cl[s.ts]=cl[s.ts]||[]).push(s)});
