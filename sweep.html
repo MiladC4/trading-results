@@ -77,8 +77,8 @@ function fa2(n){return n==null?'—':(+n).toLocaleString('en-US',{maximumFractio
 function tehran(ts){const d=new Date(ts+3.5*3600*1000);
   return d.toISOString().slice(0,16).replace('T',' ')}
 const RES={tp:'✅',sl:'❌',rebound:'●',open:'⏳'};
-function box(l,v,cls){return '<div class="box"><div class="v '+(cls||'')+'">'+v+
-  '</div><div class="l">'+l+'</div></div>'}
+function box(l,v,cls,tip){return '<div class="box"'+(tip?' title="'+tip+'"':'')+
+  '><div class="v '+(cls||'')+'">'+v+'</div><div class="l">'+l+'</div></div>'}
 function stats(){
   if(!SIGS.length)return;
   const n=r=>SIGS.filter(s=>s.result===r).length;
@@ -114,6 +114,20 @@ function stats(){
     box('وین‌ریت شرت',wrd(-1))+
     box('وین‌ریت ۷ روز اخیر',wr7)+
     box('باز: میانگین ٪ لحظه‌ای',op.length?(opAvg>0?'+':'')+opAvg+'٪ ('+op.length+')':'—',opCls);
+  // دراودان: موفق‌ها = عمیق‌ترین افت مسیر تا TP1 | ناموفق‌ها = اوج سود قبل از حدضرر
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
+  const maeW=d=>avg(SIGS.filter(s=>s.result==='tp'&&s.mae!=null&&(d==null||s.dir===d)).map(s=>s.mae));
+  const mfeL=d=>avg(SIGS.filter(s=>s.result==='sl'&&s.mfe!=null&&(d==null||s.dir===d)).map(s=>s.mfe));
+  const maeR=avg(SIGS.filter(s=>s.result==='rebound'&&s.mae!=null).map(s=>s.mae));
+  const dd=(l,v,t)=>box(l,v==null?'—':'-'+v+'٪','neg',t);
+  document.getElementById('stats').innerHTML+=
+    dd('DD لانگ موفق (میانگین)',maeW(1),'بیشترین افت منفی قبل از رسیدن به TP1')+
+    dd('DD شرت موفق (میانگین)',maeW(-1),'بیشترین رشد علیه معامله قبل از TP1')+
+    dd('DD کل موفق (میانگین)',maeW(null),'میانگین عمق افت در مسیر تا TP1')+
+    dd('اوج سود قبل از ضرر — لانگ',mfeL(1),'بیشترین سودی که قبل از خوردن حدضرر دید و از دست رفت')+
+    dd('اوج سود قبل از ضرر — شرت',mfeL(-1),'بیشترین سودی که قبل از خوردن حدضرر دید و از دست رفت')+
+    dd('اوج سود قبل از ضرر — کل',mfeL(null),'میانگین سود ازدست‌رفته قبل از حدضرر')+
+    dd('DD خنثی ● (میانگین)',maeR,'بیشترین افت تا رسیدن نهایی به TP1 بعد از حدضرر');
   // روند بازار: سهم لانگ/شرت در سیگنال‌های اخیر (بر اساس زمان صدور)
   const sorted=SIGS.slice().sort((a,b)=>b.ts-a.ts);
   const tr=[20,30,50].map(N=>{
