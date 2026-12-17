@@ -206,7 +206,7 @@ tb.innerHTML=rows.map(s=>{
   const dirCls=s.dir===1?'long':'short',dirTxt=s.dir===1?'لانگ':'شرت';
   const pct=s.pct, pctCls=pct==null?'':(pct>=0?'pos':'neg'),
         pctTxt=pct==null?'—':(pct>0?'+':'')+pct+'٪';
-  const rCls=s.result==='tp'?'pos':(s.result==='rebound'?'rb':'neg');
+  const rCls=s.result==='tp'?'pos':(s.result==='rebound'?'rb':(s.result==='sl'?'neg':''));
   const rIcon=RES[s.result]||'⏳';
   const rTip={tp:'به TP1 رسید',sl:'حدضرر خورد (TP1 در ۳۰ کندل نرسید)',
               rebound:'حدضرر خورد ولی تا ۳۰ کندل به TP1 رسید',open:'در جریان'}[s.result]||'در جریان';
