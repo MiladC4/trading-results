@@ -55,6 +55,7 @@
 </div>
 <div class="stats" id="stats"></div>
 <div class="trend" id="trend"></div>
+<div class="trend" id="hours"></div>
 <div class="wrap">
   <table>
     <thead><tr>
@@ -134,6 +135,46 @@ function stats(){
     box('میانگین کندل تا نتیجه — موفق',barsAvg('tp')==null?'—':barsAvg('tp')+' candle','pos','میانگین کندل ۱ساعته از ورود تا TP1')+
     box('میانگین کندل تا نتیجه — ناموفق',barsAvg('sl')==null?'—':barsAvg('sl')+' candle','neg','میانگین کندل ۱ساعته از ورود تا حدضرر')+
     box('میانگین کندل تا نتیجه — خنثی',barsAvg('rebound')==null?'—':barsAvg('rebound')+' candle','rb','میانگین کندل تا TP1 بعد از حدضرر');
+  // خوشه‌های ساعتی: سیگنال‌های هم‌ساعت یک شرط‌اند نه چند شرط مستقل
+  const cl={};
+  SIGS.forEach(s=>{(cl[s.ts]=cl[s.ts]||[]).push(s)});
+  const maxN=Math.max(...Object.values(cl).map(a=>a.length));
+  let cw=0,cL=0;
+  Object.values(cl).forEach(a=>{
+    const t=a.filter(s=>s.result==='tp').length,l=a.filter(s=>s.result==='sl').length;
+    if(t===l)return;
+    if(t>l)cw++;else cL++;
+  });
+  const cwr=cw+cL>0?Math.round(cw/(cw+cL)*100):null;
+  // امید ریاضی هر سیگنال (R، بدون خنثی)
+  const E=ntp+nsl>0?(ntp-nsl)/(ntp+nsl):null;
+  // حداکثر باخت متوالی
+  let mxStreak=0,cStreak=0;
+  SIGS.slice().sort((a,b)=>a.ts-b.ts).forEach(s=>{
+    if(s.result==='sl'){cStreak++;mxStreak=Math.max(mxStreak,cStreak)}
+    else if(s.result==='tp')cStreak=0;
+  });
+  document.getElementById('stats').innerHTML+=
+    box('امید ریاضی هر سیگنال',E==null?'—':(E>=0?'+':'')+E.toFixed(2)+'R',E==null?'':(E>=0?'pos':'neg'),'میانگین سود هر سیگنال بر حسب R — بدون خنثی')+
+    box('بیشترین سیگنال هم‌زمان (یک ساعت)',maxN+' (≈'+maxN+'R)','neg','سیگنال‌های هم‌ساعت یک جهتِ بازارند، نه معاملات مستقل — اکسپوژر هم‌زمان')+
+    box('وین‌ریت خوشه‌محور (هر ساعت = ۱ شرط)',cwr==null?'—':cwr+'٪ ('+(cw+cL)+')',cwr==null?'':(cwr>=50?'pos':'neg'),'هر ساعت سیگنالی یک تصمیم حساب می‌شود')+
+    box('حداکثر باخت متوالی',mxStreak||'—','neg','برای سایز پوزیشن: بدترین رگبار ضرر پشت‌سرهم');
+  if(maxN>=5)document.getElementById('trend').innerHTML+=
+    '<div class="chip"><b class="sh">⚠️ ریسک خوشه: '+maxN+' سیگنال در یک ساعت صادر شده — اگر آن ساعت حدضرر می‌خورد ≈'+maxN+'R یکجا از دست می‌رفت. سایز هر پوزیشن را با همین تقسیم کن.</b></div>';
+  // وین‌ریت به تفکیک ساعت صدور (تهران)
+  const hr={};
+  SIGS.forEach(s=>{
+    if(s.result!=='tp'&&s.result!=='sl')return;
+    const h=Math.floor(((s.ts+3.5*3600*1000)%86400000)/3600000);
+    (hr[h]=hr[h]||{w:0,l:0});
+    s.result==='tp'?hr[h].w++:hr[h].l++;
+  });
+  const hrs=Object.keys(hr).map(Number).sort((a,b)=>a-b)
+    .filter(h=>hr[h].w+hr[h].l>=3)
+    .map(h=>{const t=hr[h],w2=Math.round(t.w/(t.w+t.l)*100);
+      return '<div class="chip">ساعت '+h+':۰۰ تهران — '+(t.w+t.l)+' نتیجه، وین‌ریت <b class="'+(w2>=50?'lg':'sh')+'">'+w2+'٪</b></div>'}).join('');
+  document.getElementById('hours').innerHTML=
+    '<div class="chip"><b>وین‌ریت به تفکیک ساعت صدور (تهران — حداقل ۳ نتیجه)</b></div>'+(hrs||'<div class="chip">هنوز دیتای کافی نیست</div>');
   // روند بازار: سهم لانگ/شرت در سیگنال‌های اخیر (بر اساس زمان صدور)
   const sorted=SIGS.slice().sort((a,b)=>b.ts-a.ts);
   const tr=[20,30,50].map(N=>{
