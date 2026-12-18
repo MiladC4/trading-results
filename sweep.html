@@ -154,7 +154,13 @@ function stats(){
   const op=SIGS.filter(s=>s.result==='open'&&s.pct!=null);
   const opAvg=op.length?Math.round(op.reduce((a,s)=>a+s.pct,0)/op.length*10)/10:null;
   const opCls=opAvg==null?'':(opAvg>=0?'pos':'neg');
+  // وین‌ریت به تفکیک نوسان کوین (H/M/L — ATR% لحظهٔ صدور)
+  const wrv=v=>{const a=SIGS.filter(s=>s.vol===v&&(s.result==='tp'||s.result==='sl'));
+    return a.length?Math.round(a.filter(s=>s.result==='tp').length/a.length*100)+'٪ ('+a.length+')':'—'};
   document.getElementById('stats').innerHTML=
+    box('وین‌ریت نوسان زیاد (H)',wrv('H'),null,'ATR% ≥ ۱.۶ — سود هر برد بزرگ‌تر (فاصلهٔ حدضرر بیشتر)')+
+    box('وین‌ریت نوسان متوسط (M)',wrv('M'),null,'ATR% ۱ تا ۱.۶')+
+    box('وین‌ریت نوسان کم (L)',wrv('L'),null,'ATR% < ۱ — سود هر برد کوچک‌تر')+
     box('کل سیگنال‌ها',SIGS.length)+
     box('✅ موفق (TP1)',ntp,'pos')+
     box('❌ ناموفق (حدضرر)',nsl,'neg')+
