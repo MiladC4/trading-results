@@ -17,7 +17,13 @@
   .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
   table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
   th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{color:var(--dim);font-weight:600;font-size:12px;background:#10151c;position:sticky;top:0}
+  th{color:var(--dim);font-weight:600;font-size:12px;background:#10151c;position:sticky;top:0;cursor:pointer;user-select:none}
+  th.on{color:#e6edf3}
+  .frow{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .frow input{background:var(--card);border:1px solid #30363d;border-radius:8px;color:var(--tx);
+      font-family:inherit;font-size:13px;padding:7px 12px;width:200px;outline:none}
+  .frow .fc{color:var(--dim);font-size:12px}
+  .frow button{padding:6px 12px;font-size:12px}
   tr:last-child td{border-bottom:none}
   .long{color:var(--green);font-weight:700}
   .short{color:var(--red);font-weight:700}
@@ -56,12 +62,23 @@
 <div class="stats" id="stats"></div>
 <div class="trend" id="trend"></div>
 <div class="trend" id="hours"></div>
+<div class="frow">
+  <input id="qf" placeholder="🔍 فیلتر کوین… (مثلاً BTC یا VVV)">
+  <button id="qx" onclick="clr()">✕ پاک</button>
+  <span class="fc" id="fc"></span>
+</div>
 <div class="wrap">
   <table>
     <thead><tr>
-      <th>تاریخ — ساعت (تهران)</th><th>جهت</th><th>کوین</th><th>قیمت ورود</th>
+      <th id="h_ts" onclick="setSort('ts')">تاریخ — ساعت (تهران)</th>
+      <th id="h_dir" onclick="setSort('dir')">جهت</th>
+      <th id="h_sym" onclick="setSort('sym')">کوین</th>
+      <th id="h_entry" onclick="setSort('entry')">قیمت ورود</th>
       <th>TP1</th><th>حدضرر</th>
-      <th>قیمت لحظه‌ای</th><th>٪ تغییر</th><th>نتیجه</th><th>کندل تا نتیجه</th>
+      <th>قیمت لحظه‌ای</th>
+      <th id="h_pct" onclick="setSort('pct')">٪ تغییر</th>
+      <th id="h_res" onclick="setSort('res')">نتیجه</th>
+      <th id="h_bars" onclick="setSort('bars')">کندل تا نتیجه</th>
     </tr></thead>
     <tbody id="tb"></tbody>
   </table>
@@ -72,8 +89,35 @@
   <button id="next">بعدی</button>
 </div>
 <script>
-let SIGS=[],PAGE=0;
+let SIGS=[],PAGE=0,SKEY='ts',SDIR=-1,FILT='';
 const PP=20;
+const RR={tp:0,sl:1,rebound:2,open:3};
+function setSort(k){
+  if(SKEY===k)SDIR*=-1;else{SKEY=k;SDIR=(k==='ts'||k==='res')?-1:1}
+  PAGE=0;render();
+}
+function clr(){FILT='';document.getElementById('qf').value='';PAGE=0;render()}
+function setF(sym){
+  FILT=(FILT===sym)?'':sym;
+  document.getElementById('qf').value=FILT;
+  PAGE=0;render();
+}
+document.getElementById('qf').addEventListener('input',e=>{
+  FILT=e.target.value.trim().toUpperCase();PAGE=0;render()});
+function view(){
+  let v=SIGS.filter(s=>!FILT||s.sym.toUpperCase().includes(FILT));
+  const gv=s=>({ts:s.ts,dir:s.dir,sym:s.sym,entry:s.entry,
+    pct:s.pct==null?-1e12:s.pct,res:RR[s.result]??9,bars:s.bars==null?1e12:s.bars}[SKEY]);
+  v.sort((a,b)=>{const x=gv(a),y=gv(b);
+    return (typeof x==='string'?String(x).localeCompare(String(y)):x-y)*SDIR});
+  return v;
+}
+function hdr(){
+  const map={ts:'h_ts',dir:'h_dir',sym:'h_sym',entry:'h_entry',pct:'h_pct',res:'h_res',bars:'h_bars'};
+  for(const k in map){const el=document.getElementById(map[k]);
+    el.classList.toggle('on',SKEY===k);
+    el.innerHTML=el.innerHTML.replace(/ [▲▼]$/,'')+(SKEY===k?(SDIR===1?' ▲':' ▼'):'')}
+}
 function fa2(n){return n==null?'—':(+n).toLocaleString('en-US',{maximumFractionDigits:8})}
 function tehran(ts){const d=new Date(ts+3.5*3600*1000);
   return d.toISOString().slice(0,16).replace('T',' ')}
@@ -196,12 +240,15 @@ function stats(){
     '<div class="chip">↑ ↑ سهم لانگِ در حال رشد = بازگشت بازار از نزولی به صعودی (و برعکس)</div>';
 }
 function render(){
-const tb=document.getElementById('tb');
-if(!SIGS.length){tb.innerHTML='<tr><td colspan="10" class="empty">هنوز سیگنالی ثبت نشده — به‌محض صدور سویپ معتبر اینجا می‌آید</td></tr>';
-  document.getElementById('pg').textContent='';return}
-const max=Math.max(0,Math.ceil(SIGS.length/PP)-1);
-PAGE=Math.min(PAGE,max);
-const rows=SIGS.slice(PAGE*PP,(PAGE+1)*PP);
+  hdr();
+  const V=view();
+  const tb=document.getElementById('tb');
+  document.getElementById('fc').textContent=FILT?('فیلتر: '+FILT+' — '+V.length+' سیگنال'):'';
+  if(!V.length){tb.innerHTML='<tr><td colspan="10" class="empty">'+(FILT?'سیگنالی برای این فیلتر نیست':'هنوز سیگنالی ثبت نشده — به‌محض صدور سویپ معتبر اینجا می‌آید')+'</td></tr>';
+    document.getElementById('pg').textContent='';return}
+  const max=Math.max(0,Math.ceil(V.length/PP)-1);
+  PAGE=Math.min(PAGE,max);
+  const rows=V.slice(PAGE*PP,(PAGE+1)*PP);
 tb.innerHTML=rows.map(s=>{
   const dirCls=s.dir===1?'long':'short',dirTxt=s.dir===1?'لانگ':'شرت';
   const pct=s.pct, pctCls=pct==null?'':(pct>=0?'pos':'neg'),
@@ -213,7 +260,7 @@ tb.innerHTML=rows.map(s=>{
   return '<tr>'+
     '<td class="num">'+tehran(s.ts)+'</td>'+
     '<td class="'+dirCls+'">'+dirTxt+'</td>'+
-    '<td class="sym">'+s.sym.replace('/USDT','')+'</td>'+
+    '<td class="sym" style="cursor:pointer" onclick="setF(\''+s.sym.replace(/'/g,'')+'\')">'+s.sym.replace('/USDT','')+'</td>'+
     '<td class="num">'+fa2(s.entry)+'</td>'+
     '<td class="tp num">'+fa2(s.t1)+'</td>'+
     '<td class="sl num">'+fa2(s.stop)+'</td>'+
@@ -223,7 +270,7 @@ tb.innerHTML=rows.map(s=>{
     '<td class="num">'+(s.bars==null?'—':s.bars)+'</td>'+
     '</tr>'}).join('');
   document.getElementById('pg').textContent='صفحه '+(PAGE+1)+' از '+(max+1)+
-     ' — کل '+SIGS.length+' سیگنال';
+     ' — کل '+V.length+' سیگنال'+(FILT?' (فیلترشده)':'');
   document.getElementById('prev').disabled=PAGE===0;
   document.getElementById('next').disabled=PAGE>=max;
 }
