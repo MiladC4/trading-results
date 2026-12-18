@@ -318,20 +318,23 @@ async function load(){
 let CSKEY='pnl',CSDIR=-1;
 function cset(k){if(CSKEY===k)CSDIR*=-1;else{CSKEY=k;CSDIR=(k==='pnl'||k==='wr')?-1:1}ctable()}
 function ctable(){
-  const map={sym:'ch_sym',n:'ch_n',w:'ch_w',l:'ch_l',wr:'ch_wr',pnl:'ch_pnl'};
+  const map={sym:'ch_sym',vol:'ch_vol',n:'ch_n',w:'ch_w',l:'ch_l',wr:'ch_wr',pnl:'ch_pnl'};
   for(const k in map){const el=document.getElementById(map[k]);
     el.classList.toggle('on',CSKEY===k);
     el.innerHTML=el.innerHTML.replace(/ [▲▼]$/,'')+(CSKEY===k?(CSDIR===1?' ▲':' ▼'):'')}
   const g={};
-  SIGS.forEach(s=>{(g[s.sym]=g[s.sym]||{sym:s.sym,n:0,w:0,l:0,pnl:0}).n++;
+  SIGS.forEach(s=>{(g[s.sym]=g[s.sym]||{sym:s.sym,n:0,w:0,l:0,pnl:0,vc:{}}).n++;
+    if(s.vol)g[s.sym].vc[s.vol]=(g[s.sym].vc[s.vol]||0)+1;
     const risk=s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
     if(s.result==='tp'){g[s.sym].w++;g[s.sym].pnl+=risk}
     else if(s.result==='sl'){g[s.sym].l++;g[s.sym].pnl-=risk}});
-  let v=Object.values(g).map(c=>({...c,wr:(c.w+c.l)?c.w/(c.w+c.l)*100:-1}))
+  let v=Object.values(g).map(c=>{const dom=Object.entries(c.vc).sort((a,b)=>b[1]-a[1])[0];
+    return {...c,vol:dom?dom[0]:'—',wr:(c.w+c.l)?c.w/(c.w+c.l)*100:-1}})
     .sort((a,b)=>{const x=a[CSKEY],y=b[CSKEY];
       return (typeof x==='string'?String(x).localeCompare(String(y)):x-y)*CSDIR});
   document.getElementById('ctb').innerHTML=v.slice(0,30).map(c=>
     '<tr><td class="sym">'+c.sym.replace('/USDT','')+'</td>'+
+    '<td class="'+(c.vol==='H'?'tp':(c.vol==='L'?'':'sym'))+'" style="font-weight:700">'+c.vol+'</td>'+
     '<td class="num">'+c.n+'</td><td class="pos num">'+c.w+'</td>'+
     '<td class="neg num">'+c.l+'</td>'+
     '<td class="'+(c.w+c.l?(c.wr>=50?'pos':'neg'):'')+' num">'+(c.w+c.l?c.wr.toFixed(0)+'٪':'—')+'</td>'+
