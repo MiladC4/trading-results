@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-18 22:28 UTC",
+  "date": "2026-12-18 22:40 UTC",
   "cash": 9831.59,
-  "equity": 10006.98,
-  "pnl": -19.58,
+  "equity": 10006.95,
+  "pnl": -19.55,
   "pnl_pct": -0.2,
   "open_positions": 3,
   "closed_trades": 46,
   "realized_usd": -15.58,
-  "unrealized_usd": -4.0,
-  "open_value_usd": 175.39,
-  "legacy_usd": 26.56,
+  "unrealized_usd": -3.97,
+  "open_value_usd": 175.36,
+  "legacy_usd": 26.49,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.41,
   "sane_closed": 46,
@@ -126,7 +126,7 @@
       "sl": 0.008940819448194345,
       "tp_dist_pct": 28.25,
       "sl_dist_pct": -31.48,
-      "age_min": 14751.2,
+      "age_min": 14763.9,
       "trail_armed": true
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "KAIA/USDT",
       "side": "SHORT",
       "entry": 0.02699,
-      "current": 0.02773,
-      "pnl_pct": -2.74,
-      "chg_pct": 2.74,
+      "current": 0.02772,
+      "pnl_pct": -2.7,
+      "chg_pct": 2.7,
       "tp": 0.025787201239046004,
       "sl": 0.027892099070715496,
-      "tp_dist_pct": 7.01,
-      "sl_dist_pct": -0.58,
-      "age_min": 728.2,
+      "tp_dist_pct": 6.97,
+      "sl_dist_pct": -0.62,
+      "age_min": 740.8,
       "trail_armed": false
     },
     {
@@ -158,7 +158,7 @@
       "sl": 0.05783054092359176,
       "tp_dist_pct": 9.43,
       "sl_dist_pct": -1.46,
-      "age_min": 501.1,
+      "age_min": 513.7,
       "trail_armed": false
     }
   ],
@@ -275,7 +275,7 @@
     }
   ],
   "tuner": {
-    "ts": 1797632874903,
+    "ts": 1797633634726,
     "n": 46,
     "overall": {
       "n": 46,
