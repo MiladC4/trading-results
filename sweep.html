@@ -73,6 +73,7 @@
       <th id="h_ts" onclick="setSort('ts')">تاریخ — ساعت (تهران)</th>
       <th id="h_dir" onclick="setSort('dir')">جهت</th>
       <th id="h_sym" onclick="setSort('sym')">کوین</th>
+      <th id="h_vol" onclick="setSort('vol')" title="نوسان کوین: ATR% کندل ۱ساعته — H≥۱.۶٪ | M ۱-۱.۶٪ | L<۱٪">نوسان</th>
       <th id="h_entry" onclick="setSort('entry')">قیمت ورود</th>
       <th>TP1</th><th>حدضرر</th>
       <th>قیمت لحظه‌ای</th>
@@ -107,13 +108,14 @@ document.getElementById('qf').addEventListener('input',e=>{
 function view(){
   let v=SIGS.filter(s=>!FILT||s.sym.toUpperCase().includes(FILT));
   const gv=s=>({ts:s.ts,dir:s.dir,sym:s.sym,entry:s.entry,
-    pct:s.pct==null?-1e12:s.pct,res:RR[s.result]??9,bars:s.bars==null?1e12:s.bars}[SKEY]);
+    pct:s.pct==null?-1e12:s.pct,res:RR[s.result]??9,bars:s.bars==null?1e12:s.bars,
+    vol:{H:2,M:1,L:0}[s.vol]??-1}[SKEY]);
   v.sort((a,b)=>{const x=gv(a),y=gv(b);
     return (typeof x==='string'?String(x).localeCompare(String(y)):x-y)*SDIR});
   return v;
 }
 function hdr(){
-  const map={ts:'h_ts',dir:'h_dir',sym:'h_sym',entry:'h_entry',pct:'h_pct',res:'h_res',bars:'h_bars'};
+  const map={ts:'h_ts',dir:'h_dir',sym:'h_sym',entry:'h_entry',pct:'h_pct',res:'h_res',bars:'h_bars',vol:'h_vol'};
   for(const k in map){const el=document.getElementById(map[k]);
     el.classList.toggle('on',SKEY===k);
     el.innerHTML=el.innerHTML.replace(/ [▲▼]$/,'')+(SKEY===k?(SDIR===1?' ▲':' ▼'):'')}
@@ -255,12 +257,15 @@ tb.innerHTML=rows.map(s=>{
         pctTxt=pct==null?'—':(pct>0?'+':'')+pct+'٪';
   const rCls=s.result==='tp'?'pos':(s.result==='rebound'?'rb':(s.result==='sl'?'neg':''));
   const rIcon=RES[s.result]||'⏳';
+  const volCls=s.vol==='H'?'tp':(s.vol==='L'?'':'sym');
+  const vTxt=s.vol||'—';
   const rTip={tp:'به TP1 رسید',sl:'حدضرر خورد (TP1 در ۳۰ کندل نرسید)',
               rebound:'حدضرر خورد ولی تا ۳۰ کندل به TP1 رسید',open:'در جریان'}[s.result]||'در جریان';
   return '<tr>'+
     '<td class="num">'+tehran(s.ts)+'</td>'+
     '<td class="'+dirCls+'">'+dirTxt+'</td>'+
     '<td class="sym" style="cursor:pointer" onclick="setF(\''+s.sym.replace(/'/g,'')+'\')">'+s.sym.replace('/USDT','')+'</td>'+
+    '<td class="'+volCls+'" style="font-weight:700" title="ATR% کندل ۱ساعته — H≥۱.۶٪ | M ۱-۱.۶٪ | L<۱٪">'+vTxt+'</td>'+
     '<td class="num">'+fa2(s.entry)+'</td>'+
     '<td class="tp num">'+fa2(s.t1)+'</td>'+
     '<td class="sl num">'+fa2(s.stop)+'</td>'+
