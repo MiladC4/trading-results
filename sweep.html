@@ -164,6 +164,7 @@ function stats(){
   const sw=wpct.reduce((a,b)=>a+b,0), sl2=lpct.reduce((a,b)=>a+b,0);
   const PF=sl2>0?Math.round(sw/sl2*100)/100:null; // جمع ٪ سود بردها ÷ جمع ٪ ضرر باخت‌ها
   const FEE=0.25;
+  const Efee=Ereal==null?null:Math.round((Ereal-FEE)*100)/100;
   const riskf=s=>s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
   const Ed=d=>{const a=SIGS.filter(s=>s.dir===d&&(s.result==='tp'||s.result==='sl'));
     if(!a.length)return null;
