@@ -160,6 +160,22 @@ function stats(){
   const avgL=lpct.length?Math.round(lpct.reduce((a,b)=>a+b,0)/lpct.length*100)/100:null;
   const mxW=wpct.length?Math.max(...wpct):null,mxL=lpct.length?Math.max(...lpct):null;
   const Ereal=(wpct.length+lpct.length)?Math.round(pnl/(wpct.length+lpct.length)*100)/100:null;
+  // پنج متریک تحلیلی
+  const sw=wpct.reduce((a,b)=>a+b,0), sl2=lpct.reduce((a,b)=>a+b,0);
+  const PF=sl2>0?Math.round(sw/sl2*100)/100:null; // جمع ٪ سود بردها ÷ جمع ٪ ضرر باخت‌ها
+  const FEE=0.25;
+  const riskf=s=>s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
+  const Ed=d=>{const a=SIGS.filter(s=>s.dir===d&&(s.result==='tp'||s.result==='sl'));
+    if(!a.length)return null;
+    const p=a.reduce((acc,s)=>acc+(s.result==='tp'?riskf(s):-riskf(s)),0);
+    return Math.round(p/a.length*100)/100};
+  const nr=(nrb+nsl)?Math.round(nrb/(nrb+nsl)*100):null;
+  const conc=(()=>{const g={};SIGS.forEach(s=>{if(s.result!=='tp'&&s.result!=='sl')return;
+      g[s.sym]=(g[s.sym]||0)+(s.result==='tp'?riskf(s):-riskf(s))});
+    const tot=Math.abs(Object.values(g).reduce((a,b)=>a+b,0));
+    if(!tot)return null;
+    const t5=Object.values(g).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);
+    return Math.round(Math.abs(t5)/tot*100)})();
   // وین‌ریت به تفکیک جهت
   const wrd=d=>{const w=SIGS.filter(s=>s.dir===d&&s.result==='tp').length,
     l=SIGS.filter(s=>s.dir===d&&s.result==='sl').length;
@@ -184,6 +200,12 @@ function stats(){
     box('● خنثی (برگشت)',nrb,'rb')+
     box('⏳ در جریان',nop)+
     box('وین‌ریت (بدون خنثی)',wr==null?'—':wr+'٪',wrCls)+
+    box('Profit Factor',PF==null?'—':PF.toFixed(2),PF==null?'':(PF>=1?'pos':'neg'),'جمع ٪ سود بردها ÷ جمع ٪ ضرر باخت‌ها — بالای ۱ = سودده')+
+    box('E خالص بعد از کارمزد',Efee==null?'—':(Efee>=0?'+':'')+Efee+'٪',Efee==null?'':(Efee>=0?'pos':'neg'),'میانگین ٪ هر معامله − ۰.۲۵٪ کارمزد+لغزش LBank — عددی که برای پول واقعی مهم است')+
+    box('E لانگ',Ed(1)==null?'—':(Ed(1)>=0?'+':'')+Ed(1)+'٪',Ed(1)==null?'':(Ed(1)>=0?'pos':'neg'),'میانگین ٪ واقعی هر سیگنال لانگ')+
+    box('E شورت',Ed(-1)==null?'—':(Ed(-1)>=0?'+':'')+Ed(-1)+'٪',Ed(-1)==null?'':(Ed(-1)>=0?'pos':'neg'),'میانگین ٪ واقعی هر سیگنال شورت')+
+    box('نرخ برگشت ●',nr==null?'—':nr+'٪','rb','از هر ۱۰۰ حدضرر، چندتا تا ۳۰ کندل به TP1 برگشتند — پتانسیل ورود مجدد')+
+    box('غلظت PnL (top-5)',conc==null?'—':conc+'٪',null,'چند٪ از |PnL| کل ساختهٔ ۵ کوین اول است — بالای ~۸۰ = ریسک تمرکز')+
     box('PnL جمعی (مجموع ٪ واقعی)',(pnl>0?'+':'')+pnl+'٪',pnl>=0?'pos':'neg','هر برد +فاصلهٔ حدضرر خودش، هر باخت −همان؛ خنثی حساب نمی‌شود')+
     box('میانگین ٪ هر معاملهٔ بسته‌شده',Ereal==null?'—':(Ereal>=0?'+':'')+Ereal+'٪',Ereal==null?'':(Ereal>=0?'pos':'neg'),'PnL ÷ تعداد معاملات بسته‌شده — سود و ضرر واقعی هر کدام')+
     box('میانگین سود هر برد',avgW==null?'—':'+'+avgW+'٪','pos','بین بردها متغیر است: حداقل تا حداکثر')+
