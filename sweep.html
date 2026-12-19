@@ -70,7 +70,7 @@
 <div class="wrap">
   <table>
     <thead><tr>
-      <th id="h_ts" onclick="setSort('ts')">تاریخ — ساعت (تهران)</th>
+      <th id="h_ts" onclick="setSort('ts')" title="لحظهٔ ورود = بسته‌شدن کندل سیگنال">زمان ورود (تهران)</th>
       <th id="h_dir" onclick="setSort('dir')">جهت</th>
       <th id="h_sym" onclick="setSort('sym')">کوین</th>
       <th id="h_vol" onclick="setSort('vol')" title="نوسان کوین: ATR% کندل ۱ساعته — H≥۱.۶٪ | M ۱-۱.۶٪ | L<۱٪">نوسان</th>
@@ -138,7 +138,7 @@ function hdr(){
     el.innerHTML=el.innerHTML.replace(/ [▲▼]$/,'')+(SKEY===k?(SDIR===1?' ▲':' ▼'):'')}
 }
 function fa2(n){return n==null?'—':(+n).toLocaleString('en-US',{maximumFractionDigits:8})}
-function tehran(ts){const d=new Date(ts+3.5*3600*1000);
+function tehran(ts){const d=new Date(ts+3600000+3.5*3600*1000);
   return d.toISOString().slice(0,16).replace('T',' ')}
 const RES={tp:'✅',sl:'❌',rebound:'●',open:'⏳'};
 function box(l,v,cls,tip){return '<div class="box"'+(tip?' title="'+tip+'"':'')+
