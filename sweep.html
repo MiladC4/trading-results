@@ -80,7 +80,7 @@
 <div class="trend" id="hours"></div>
 <div class="hmwrap">
   <div class="hmt">🗺️ نقشهٔ حرارتی سیگنال‌ها — ۱۵۰ اخیر، مسیر مارپیچ از راست-بالا (قدیم) به مربع درخشان (الان)</div>
-  <div class="hrel"><div id="hframes"></div><div id="hm"></div></div>
+  <div class="hrel"><svg id="hsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="hline" points=""/></svg><div id="hm"></div></div>
   <div class="legend">
     <span><i class="hg"></i> لانگ موفق</span><span><i class="hgd"></i> لانگ ناموفق/خنثی</span>
     <span><i class="hr"></i> شورت موفق</span><span><i class="hrd"></i> شورت ناموفق/خنثی</span>
@@ -367,37 +367,30 @@ function spiralCoords(R,C){
 }
 function renderHeat(){
   const hm=document.getElementById('hm');
-  // قاب‌های راهنمای حلزون: هر لایه یک قاب خط‌چین + فلش‌های جهت در گوشه‌های حلقهٔ بیرونی
-  const cw=100/30, ch=20;
-  let fr='';
-  for(let r=0;r<2;r++){
-    if(5-2*r<1)break;
-    fr+='<div class="fr" style="left:'+(r*cw)+'%;top:'+(r*ch)+'%;width:'+((30-2*r)*cw)+'%;height:'+((5-2*r)*ch)+'%"></div>';
-  }
-  fr+='<span class="ar" style="left:'+(100-cw-0.4)+'%;top:0.8%">◀</span>';
-  fr+='<span class="ar" style="left:0.4%;top:'+ch*0.8+'%">▼</span>';
-  fr+='<span class="ar" style="left:0.4%;bottom:'+(ch*0.8)+'%">▶</span>';
-  fr+='<span class="ar" style="right:0.4%;top:'+ch*1.4+'%">▲</span>';
-  document.getElementById('hframes').innerHTML=fr;
   const seq=SIGS.slice().sort((a,b)=>a.ts-b.ts).slice(-150);
-  if(!seq.length){hm.innerHTML='';document.getElementById('hstat').textContent='';return}
-  const COLS=30,ROWS=5;
-  const sp=spiralCoords(ROWS,COLS);
+  // قاب راهنما پشت گرید پاک می‌شود؛ خط مارپیچ از SVG رد می‌شود
+  const COLS=30,ROWS=5,cw=100/COLS,ch=100/ROWS;
+  document.getElementById('hline').setAttribute('points','');
+  let pts=[];
+  const seq2=seq;
   let html='';
-  seq.forEach((s,k)=>{
-    const rc=sp[k];if(!rc)return;
+  seq2.forEach((s,k)=>{
+    const r=Math.floor(k/COLS),pos=k%COLS;
+    const col=(r%2===0)?(COLS-pos):(pos+1); // سرپانتین: زوج راست→چپ، فرد چپ→راست
     let cls='h0';
     if(s.result==='tp')cls=s.dir===1?'hg':'hr';
     else if(s.result==='sl'||s.result==='rebound')cls=s.dir===1?'hgd':'hrd';
     else cls+=' '+(s.dir===1?'dL':'dS');
-    const now=(k===seq.length-1)?' now':'';
+    const now=(k===seq2.length-1)?' now':'';
     const tip=(s.sym||'')+' — '+tehran(s.ts)+' — '+
       ({tp:'موفق',sl:'ناموفق',rebound:'خنثی',open:'در انتظار'}[s.result]||'')+
       (s.pct!=null?(' — '+s.pct+'٪'):'');
-    html+='<i class="'+cls+now+'" style="grid-row:'+(rc[0]+1)+';grid-column:'+(rc[1]+1)+'" title="'+tip+
+    html+='<i class="'+cls+now+'" style="grid-row:'+(r+1)+';grid-column:'+col+'" title="'+tip+
       '" onclick="setF(\''+(s.sym||'').replace(/'/g,'')+'\')"></i>';
+    pts.push(((col-0.5)*cw).toFixed(2)+','+((r+0.5)*ch).toFixed(2));
   });
   hm.innerHTML=html;
+  document.getElementById('hline').setAttribute('points',pts.join(' '));
   const last10=seq.slice(-10);
   const lg=last10.filter(s=>s.dir===1).length;
   const wr=last10.filter(s=>s.result==='tp'||s.result==='sl');
