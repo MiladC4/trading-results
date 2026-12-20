@@ -58,6 +58,9 @@
   #hm i.hg{background:#22c55e}#hm i.hgd{background:#234d2e}
   #hm i.hr{background:#ef4444}#hm i.hrd{background:#4d2326}
   #hm i.h0{background:#3a4150}
+  #hm i.dL::after,#hm i.dS::after{content:'';display:block;width:6px;height:6px;border-radius:50%;margin:26% auto 0}
+  #hm i.dL::after{background:#22c55e}
+  #hm i.dS::after{background:#ef4444}
   #hm i.now{box-shadow:0 0 0 2px #e6edf3,0 0 12px 2px var(--gold)}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--dim);align-items:center}
   .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:5px;vertical-align:-2px}
@@ -345,24 +348,38 @@ tb.innerHTML=rows.map(s=>{
   document.getElementById('prev').disabled=PAGE===0;
   document.getElementById('next').disabled=PAGE>=max;
 }
+function spiralCoords(R,C){
+  const out=[];let top=0,bottom=R-1,left=0,right=C-1;
+  while(out.length<R*C){
+    for(let c=right;c>=left&&out.length<R*C;c--)out.push([top,c]);
+    top++;
+    for(let r=top;r<=bottom&&out.length<R*C;r++)out.push([r,left]);
+    left++;
+    for(let c=left;c<=right&&out.length<R*C;c++)out.push([bottom,c]);
+    bottom--;
+    for(let r=bottom;r>=top&&out.length<R*C;r--)out.push([r,right]);
+    right--;
+  }
+  return out;
+}
 function renderHeat(){
   const hm=document.getElementById('hm');
   const seq=SIGS.slice().sort((a,b)=>a.ts-b.ts).slice(-150);
   if(!seq.length){hm.innerHTML='';document.getElementById('hstat').textContent='';return}
-  const COLS=30;
+  const COLS=30,ROWS=5;
+  const sp=spiralCoords(ROWS,COLS);
   let html='';
   seq.forEach((s,k)=>{
-    const r=Math.floor(k/COLS), pos=k%COLS;
-    const col=(r%2===0)?(COLS-pos):(pos+1);
+    const rc=sp[k];if(!rc)return;
     let cls='h0';
     if(s.result==='tp')cls=s.dir===1?'hg':'hr';
-    else if(s.result==='sl')cls=s.dir===1?'hgd':'hrd';
-    else if(s.result==='rebound')cls=s.dir===1?'hgd':'hrd';
+    else if(s.result==='sl'||s.result==='rebound')cls=s.dir===1?'hgd':'hrd';
+    else cls+=' '+(s.dir===1?'dL':'dS');
     const now=(k===seq.length-1)?' now':'';
     const tip=(s.sym||'')+' — '+tehran(s.ts)+' — '+
       ({tp:'موفق',sl:'ناموفق',rebound:'خنثی',open:'در انتظار'}[s.result]||'')+
       (s.pct!=null?(' — '+s.pct+'٪'):'');
-    html+='<i class="'+cls+now+'" style="grid-row:'+(r+1)+';grid-column:'+col+'" title="'+tip+
+    html+='<i class="'+cls+now+'" style="grid-row:'+(rc[0]+1)+';grid-column:'+(rc[1]+1)+'" title="'+tip+
       '" onclick="setF(\''+(s.sym||'').replace(/'/g,'')+'\')"></i>';
   });
   hm.innerHTML=html;
