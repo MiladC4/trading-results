@@ -51,6 +51,16 @@
         padding:6px 12px;font-size:12px;color:var(--dim)}
   .chip b{font-weight:700}
   .chip .lg{color:var(--green)} .chip .sh{color:var(--red)}
+  .hmwrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  .hmt{font-size:12px;color:var(--dim);margin-bottom:10px}
+  #hm{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;direction:ltr}
+  #hm i{aspect-ratio:1;border-radius:5px;cursor:pointer;display:block;min-width:0}
+  #hm i.hg{background:#22c55e}#hm i.hgd{background:#234d2e}
+  #hm i.hr{background:#ef4444}#hm i.hrd{background:#4d2326}
+  #hm i.h0{background:#3a4150}
+  #hm i.now{box-shadow:0 0 0 2px #e6edf3,0 0 12px 2px var(--gold)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--dim);align-items:center}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:5px;vertical-align:-2px}
   @media(max-width:600px){th,td{padding:6px 6px;font-size:12px}}
 </style>
 </head>
@@ -62,6 +72,16 @@
 <div class="stats" id="stats"></div>
 <div class="trend" id="trend"></div>
 <div class="trend" id="hours"></div>
+<div class="hmwrap">
+  <div class="hmt">🗺️ نقشهٔ حرارتی سیگنال‌ها — ۱۵۰ اخیر، مسیر مارپیچ از راست-بالا (قدیم) به مربع درخشان (الان)</div>
+  <div id="hm"></div>
+  <div class="legend">
+    <span><i class="hg"></i> لانگ موفق</span><span><i class="hgd"></i> لانگ ناموفق/خنثی</span>
+    <span><i class="hr"></i> شورت موفق</span><span><i class="hrd"></i> شورت ناموفق/خنثی</span>
+    <span><i class="h0"></i> در انتظار</span>
+    <span id="hstat" class="dim"></span>
+  </div>
+</div>
 <div class="frow">
   <input id="qf" placeholder="🔍 فیلتر کوین… (مثلاً BTC یا VVV)">
   <button id="qx" onclick="clr()">✕ پاک</button>
@@ -325,6 +345,34 @@ tb.innerHTML=rows.map(s=>{
   document.getElementById('prev').disabled=PAGE===0;
   document.getElementById('next').disabled=PAGE>=max;
 }
+function renderHeat(){
+  const hm=document.getElementById('hm');
+  const seq=SIGS.slice().sort((a,b)=>a.ts-b.ts).slice(-150);
+  if(!seq.length){hm.innerHTML='';document.getElementById('hstat').textContent='';return}
+  const COLS=30;
+  let html='';
+  seq.forEach((s,k)=>{
+    const r=Math.floor(k/COLS), pos=k%COLS;
+    const col=(r%2===0)?(COLS-pos):(pos+1);
+    let cls='h0';
+    if(s.result==='tp')cls=s.dir===1?'hg':'hr';
+    else if(s.result==='sl')cls=s.dir===1?'hgd':'hrd';
+    else if(s.result==='rebound')cls=s.dir===1?'hgd':'hrd';
+    const now=(k===seq.length-1)?' now':'';
+    const tip=(s.sym||'')+' — '+tehran(s.ts)+' — '+
+      ({tp:'موفق',sl:'ناموفق',rebound:'خنثی',open:'در انتظار'}[s.result]||'')+
+      (s.pct!=null?(' — '+s.pct+'٪'):'');
+    html+='<i class="'+cls+now+'" style="grid-row:'+(r+1)+';grid-column:'+col+'" title="'+tip+
+      '" onclick="setF(\''+(s.sym||'').replace(/'/g,'')+'\')"></i>';
+  });
+  hm.innerHTML=html;
+  const last10=seq.slice(-10);
+  const lg=last10.filter(s=>s.dir===1).length;
+  const wr=last10.filter(s=>s.result==='tp'||s.result==='sl');
+  const wrv=wr.length?Math.round(wr.filter(s=>s.result==='tp').length/wr.length*100):null;
+  document.getElementById('hstat').textContent=
+    '۱۲۰ اخیر: '+Math.round(lg/last10.length*100)+'٪ لانگ | وین‌ریت ۱۰ اخیر: '+(wrv==null?'—':wrv+'٪');
+}
 async function load(){
   try{
     const r=await fetch('sweep_signals.json?t='+Date.now());
@@ -337,6 +385,7 @@ async function load(){
   render();
   stats();
   ctable();
+  renderHeat();
 }
 let CSKEY='pnl',CSDIR=-1;
 function cset(k){if(CSKEY===k)CSDIR*=-1;else{CSKEY=k;CSDIR=(k==='pnl'||k==='wr')?-1:1}ctable()}
