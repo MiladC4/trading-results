@@ -367,8 +367,8 @@ function spiralCoords(R,C){
 }
 function renderHeat(){
   const hm=document.getElementById('hm');
-  // ترتیب = جدول: جدیدترین اول (راست-بالا) → مسیر به عقب؛ تایهای هم‌ساعت هم با جدول یکی
-  const seq=SIGS.slice().sort((a,b)=>b.ts-a.ts).slice(-150);
+  // ترتیب = جدول: جدیدترین اول (راست-بالا) → مسیر به عقب؛ ۱۵۰ تای جدیدترین
+  const seq=SIGS.slice().sort((a,b)=>b.ts-a.ts).slice(0,150);
   // قاب راهنما پشت گرید پاک می‌شود؛ خط مارپیچ از SVG رد می‌شود
   const COLS=30,ROWS=5,cw=100/COLS,ch=100/ROWS;
   document.getElementById('hline').setAttribute('points','');
