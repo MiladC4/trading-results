@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow — Divergence BOS Long</title>
+<meta http-equiv="refresh" content="600">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#21262d;--tx:#c9d1d9;--dim:#8b949e;
+        --green:#3fb950;--red:#f85149;--gold:#d29922}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;margin:0;padding:16px}
+  .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  h1{font-size:20px;margin:0}
+  .upd{color:var(--dim);font-size:12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .big{font-size:22px;font-weight:700}
+  .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-bottom:1px dashed var(--line)}
+  .kv:last-child{border-bottom:0}
+  .pos{color:var(--green)} .neg{color:var(--red)}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--dim);font-weight:600;font-size:12px;background:#10151c;position:sticky;top:0;cursor:pointer;user-select:none}
+  th.on{color:#e6edf3}
+  h2{font-size:16px;margin:18px 0 8px}
+  .note{background:#10151c;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--dim);line-height:1.9}
+  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;border:1px solid var(--line)}
+  .pill.w{color:var(--gold)} .pill.g{color:var(--green)} .pill.r{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>🧪 Shadow — Divergence BOS Long (فقط لانگ)</h1>
+  <div class="upd" id="upd"></div>
+</div>
+<div class="cards" id="cards"></div>
+<h2>در انتظار تأیید BOS (شکست ساختار)</h2>
+<div class="wrap"><table id="pt"><thead><tr>
+  <th>نماد</th><th>count</th><th>ATR ratio</th><th>سطح شکست</th><th>استاپ</th><th>سن (ساعت)</th><th>باقی‌مانده (کندل)</th>
+</tr></thead><tbody></tbody></table></div>
+<h2>پوزیشن‌های باز</h2>
+<div class="wrap"><table id="ot"><thead><tr>
+  <th>ID</th><th>نماد</th><th>ورود</th><th>استاپ</th><th>ریسک٪</th><th>ساعت</th><th>MTM٪</th><th>count</th><th>ATR ratio</th><th>دفترها</th>
+</tr></thead><tbody></tbody></table></div>
+<h2>معاملات بسته‌شده</h2>
+<div class="wrap"><table id="tt"><thead><tr>
+  <th>دفتر</th><th>نماد</th><th>نوع خروج</th><th>PnL $</th><th>زمان خروج</th>
+</tr></thead><tbody></tbody></table></div>
+<div class="note" id="foot"></div>
+<script>
+const DATA = {"generated": "2026-12-21 08:00", "week": "2026-W52", "books": {"main": {"equity": 100.0, "mtm": 100.0, "maxDD": 0.0, "open_n": 0, "rejected": 0, "stats": null, "h1": null, "h2": null}, "atr": {"equity": 100.0, "mtm": 100.0, "maxDD": 0.0, "open_n": 0, "rejected": 0, "stats": null, "h1": null, "h2": null}}, "pend": [{"sym": "XAUT/USDT", "count": 6, "atr_ratio": 1.819, "b_hi": 3671.6, "stp": 3629.7, "age_h": 1.5, "left": 10.5}, {"sym": "BNB/USDT", "count": 3, "atr_ratio": 1.068, "b_hi": 454.55, "stp": 442.82, "age_h": 1.5, "left": 10.5}, {"sym": "BTC/USDT", "count": 3, "atr_ratio": 1.085, "b_hi": 46954.68, "stp": 45527.67, "age_h": 1.5, "left": 10.5}, {"sym": "KAIA/USDT", "count": 3, "atr_ratio": 1.16, "b_hi": 0.02745, "stp": 0.02621, "age_h": 1.5, "left": 10.5}], "open": [], "trades": [], "ref": {"main": {"E": 5.15, "PF": 8.03}, "atr": {"E": 7.46, "PF": 17.7}}, "note": "بک‌تست مرجع: ۲۰۲۶ فقط — این صفحه فاز اندازه‌گیری زنده است؛ هیچ پارامتری تغییر نمی‌کند"};
+const fa = n => (n==null?'—':Number(n).toLocaleString('en-US'));
+function card(bk, label){
+  const b = DATA.books[bk], st = b.stats, ref = DATA.ref[bk];
+  const seg = t => t ? '<div class="kv"><span>'+l+'</span><b>'+t.n+' · WR '+t.wr+'٪ · E '+(t.E>0?'+':'')+t.E+'٪</b></div>' : '';
+  return '<div class="card"><h3>'+label+'</h3>'+
+    '<div class="kv"><span>Equity تحقق‌یافته</span><b class="big">'+fa(b.equity)+'</b></div>'+
+    '<div class="kv"><span>Equity با MtM</span><b>'+fa(b.mtm)+'</b></div>'+
+    '<div class="kv"><span>MaxDD</span><b>'+fa(b.maxDD)+'٪</b></div>'+
+    '<div class="kv"><span>کل</span><b>'+(st?st.n+' · WR '+st.wr+'٪ · E '+(st.E>0?'+':'')+st.E+'٪ · PF '+st.PF:'—')+'</b></div>'+
+    '<div class="kv"><span>نیمهٔ H1</span><b>'+(b.h1?b.h1.n+' · WR '+b.h1.wr+'٪ · E '+(b.h1.E>0?'+':'')+b.h1.E+'٪':'—')+'</b></div>'+
+    '<div class="kv"><span>نیمهٔ H2</span><b>'+(b.h2?b.h2.n+' · WR '+b.h2.wr+'٪ · E '+(b.h2.E>0?'+':'')+b.h2.E+'٪':'—')+'</b></div>'+
+    '<div class="kv"><span>ظرفیت</span><b>'+b.open_n+'/10 · ردشده: '+b.rejected+'</b></div>'+
+    '<div class="kv"><span>مرجع بک‌تست</span><b>E +'+ref.E+'٪ · PF '+ref.PF+'</b></div></div>';
+}
+function render(){
+  document.getElementById('upd').textContent='آخرین به‌روزرسانی: '+DATA.generated+' · هفته '+DATA.week+' · رفرش ۱۰ دقیقه';
+  document.getElementById('cards').innerHTML = card('main','📕 دفتر اصلی (بدون ATR)') + card('atr','📗 شاخهٔ آزمایشی ATR≥1');
+  document.querySelector('#pt tbody').innerHTML = DATA.pend.map(p=>'<tr><td>'+p.sym+'</td><td><b>'+p.count+'</b></td><td>'+p.atr_ratio+'</td><td>'+p.b_hi+'</td><td>'+p.stp+'</td><td>'+p.age_h+'</td><td>'+(p.left>0?'<span class="pill w">'+p.left+'</span>':'<span class="pill r">منقضی</span>')+'</td></tr>').join('')||'<tr><td colspan="7">سیگنال در انتظاری نیست</td></tr>';
+  document.querySelector('#ot tbody').innerHTML = DATA.open.map(o=>'<tr><td>'+o.pid+'</td><td>'+o.sym+'</td><td>'+o.entry+'</td><td>'+o.stop+'</td><td>'+fa(o.risk)+'</td><td>'+fa(o.age_h)+'</td><td class="'+(o.mtm_pct>0?'pos':o.mtm_pct<0?'neg':'')+'">'+(o.mtm_pct??'—')+'</td><td>'+o.count+'</td><td>'+o.atr_ratio+'</td><td>'+o.in.join(' + ')+'</td></tr>').join('')||'<tr><td colspan="10">پوزیشن بازی نیست</td></tr>';
+  document.querySelector('#tt tbody').innerHTML = DATA.trades.map(t=>'<tr><td>'+t.book+'</td><td>'+t.sym+'</td><td>'+(t.type==='SL'?'<span class="pill r">استاپ</span>':'<span class="pill w">تایم‌اوت</span>')+'</td><td class="'+(t.pnl>0?'pos':'neg')+'">'+(t.pnl>0?'+':'')+fa(t.pnl)+'</td><td>'+new Date(t.exit_ts).toLocaleString('fa-IR')+'</td></tr>').join('')||'<tr><td colspan="5">معاملهٔ بسته‌شده‌ای نیست</td></tr>';
+  document.getElementById('foot').innerHTML = DATA.note + '<br>سیگنال‌های در انتظار: '+DATA.pend.length+' · پوزیشن باز: '+DATA.open.length;
+}
+function sortTB(id){
+  const tb=document.querySelector(id+' tbody');const ths=document.querySelectorAll(id+' th');
+  ths.forEach((th,i)=>th.onclick=()=>{
+    ths.forEach(t=>t.classList.remove('on'));th.classList.add('on');
+    [...tb.rows].sort((a,b)=>{
+      const x=a.cells[i].textContent.replace(/[,٪$]/g,''), y=b.cells[i].textContent.replace(/[,٪$]/g,'');
+      const nx=parseFloat(x), ny=parseFloat(y);
+      return (!isNaN(nx)&&!isNaN(ny))?ny-nx:y.localeCompare(x,'fa');
+    }).forEach(r=>tb.appendChild(r));
+  });
+}
+sortTB('#tt'); sortTB('#ot'); sortTB('#pt');
+render();
+</script>
+</body>
+</html>
