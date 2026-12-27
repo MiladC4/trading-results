@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-27 14:36 UTC",
-  "cash": 9588.88,
-  "equity": 9984.46,
-  "pnl": -14.7,
+  "date": "2026-12-27 14:45 UTC",
+  "cash": 9708.61,
+  "equity": 9984.99,
+  "pnl": -15.37,
   "pnl_pct": -0.15,
-  "open_positions": 4,
-  "closed_trades": 104,
-  "realized_usd": -11.75,
-  "unrealized_usd": -2.94,
-  "open_value_usd": 395.58,
-  "legacy_usd": -0.84,
+  "open_positions": 3,
+  "closed_trades": 105,
+  "realized_usd": -11.9,
+  "unrealized_usd": -3.47,
+  "open_value_usd": 276.38,
+  "legacy_usd": 0.36,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.51,
-  "sane_closed": 104,
+  "sane_closed": 105,
   "dollar_window_note": "\u0627\u0639\u062f\u0627\u062f \u062f\u0644\u0627\u0631\u06cc (\u0633\u0648\u062f \u062a\u062d\u0642\u0642\u200c\u06cc\u0627\u0641\u062a\u0647\u060c \u0628\u0647\u062a\u0631\u06cc\u0646/\u0628\u062f\u062a\u0631\u06cc\u0646 \u0627\u0633\u062a\u0631\u0627\u062a\u0698\u06cc\u060c PnL \u0631\u0648\u0632) \u0641\u0642\u0637 \u0631\u0648\u06cc \u0645\u0639\u0627\u0645\u0644\u0627\u062a \u067e\u0633 \u0627\u0632 \u0641\u06cc\u06a9\u0633 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af (\u06f2\u06f0\u06f2\u06f6-\u06f1\u06f0-\u06f2\u06f2) \u0645\u062d\u0627\u0633\u0628\u0647 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f \u2014 0 \u0645\u0639\u0627\u0645\u0644\u0647\u0654 \u06f1\u06f0-\u06f2\u06f0 \u062f\u0631 \u062f\u0648\u0631\u0647\u0654 \u0633\u0627\u06cc\u0632\u06cc\u0646\u06af \u062e\u0631\u0627\u0628 \u0628\u0648\u062f\u0646\u062f (notional \u062a\u0627 $\u06f1\u06f1M \u063a\u0644\u0637) \u0648 \u062f\u0631\u0635\u062f\u0634\u0627\u0646 \u0635\u0627\u062f\u0642\u0627\u0646\u0647 \u062f\u0631 \u0648\u06cc\u0646\u200c\u0631\u06cc\u062a \u0648 \u062a\u0639\u062f\u0627\u062f \u0645\u06cc\u200c\u0645\u0627\u0646\u062f \u0627\u0645\u0627 \u062f\u0644\u0627\u0631\u0634\u0627\u0646 \u0642\u0627\u0628\u0644 \u0645\u062d\u0627\u0633\u0628\u0647 \u0646\u06cc\u0633\u062a. Equity = cash + \u0627\u0631\u0632\u0634 \u0628\u0627\u0632\u0627\u0631 \u067e\u0648\u0632\u06cc\u0634\u0646\u200c\u0647\u0627\u06cc \u0628\u0627\u0632 \u0627\u0633\u062a \u0648 \u0628\u0647 \u0647\u0631 \u062f\u0648 \u062f\u0648\u0631\u0647 \u0645\u0631\u0628\u0648\u0637 \u0627\u0633\u062a.",
   "reset_closes_excluded": 0,
-  "win_rate": 28.8,
+  "win_rate": 28.6,
   "avg_win": 3.95,
-  "avg_loss": -1.701,
+  "avg_loss": -1.68,
   "reset_at": 1796738357436,
   "reset_note": "clean reset 2026-12-08: audit found pre-reset entries were filled on STALE candles (16/16 sampled 7min-49.7h old, phantom fills up to +-9% vs real LBank range) and truncated candle snapshots (59% mismatch); freshness gate (>15min) + closed-only candle store are active from this timestamp. Old book: equity $9,685.05 (= 10000 - 374.2 legacy + 59.24 post-sizing-fix) - archived in backups/ and below.",
   "window": "post-reset",
@@ -116,33 +116,17 @@
     {
       "strategy": "Momentum-Break",
       "strategy_full": "1UtA1u3v",
-      "symbol": "ATOM/USDT",
-      "side": "SHORT",
-      "entry": 0.945,
-      "current": 0.944,
-      "pnl_pct": 0.11,
-      "chg_pct": -0.11,
-      "tp": 0.9120807391803666,
-      "sl": 0.9696894456147249,
-      "tp_dist_pct": 3.38,
-      "sl_dist_pct": -2.72,
-      "age_min": 2041.4,
-      "trail_armed": true
-    },
-    {
-      "strategy": "Momentum-Break",
-      "strategy_full": "1UtA1u3v",
       "symbol": "ENA/USDT",
       "side": "SHORT",
       "entry": 0.1276,
-      "current": 0.1303,
-      "pnl_pct": -2.12,
-      "chg_pct": 2.12,
+      "current": 0.1306,
+      "pnl_pct": -2.35,
+      "chg_pct": 2.35,
       "tp": 0.12114846245814344,
       "sl": 0.13243865315639242,
-      "tp_dist_pct": 7.02,
-      "sl_dist_pct": -1.64,
-      "age_min": 2041.4,
+      "tp_dist_pct": 7.24,
+      "sl_dist_pct": -1.41,
+      "age_min": 2050.1,
       "trail_armed": false
     },
     {
@@ -151,14 +135,14 @@
       "symbol": "ETHFI/USDT",
       "side": "SHORT",
       "entry": 0.3538,
-      "current": 0.3481,
-      "pnl_pct": 1.61,
-      "chg_pct": -1.61,
+      "current": 0.3489,
+      "pnl_pct": 1.38,
+      "chg_pct": -1.38,
       "tp": 0.3376712774851316,
       "sl": 0.3658965418861513,
-      "tp_dist_pct": 3.0,
-      "sl_dist_pct": -5.11,
-      "age_min": 2041.5,
+      "tp_dist_pct": 3.22,
+      "sl_dist_pct": -4.87,
+      "age_min": 2050.2,
       "trail_armed": true
     },
     {
@@ -167,29 +151,18 @@
       "symbol": "PENDLE/USDT",
       "side": "SHORT",
       "entry": 0.955,
-      "current": 0.981,
-      "pnl_pct": -2.72,
-      "chg_pct": 2.72,
+      "current": 0.982,
+      "pnl_pct": -2.83,
+      "chg_pct": 2.83,
       "tp": 0.9147375081319187,
       "sl": 0.9851968689010608,
-      "tp_dist_pct": 6.75,
-      "sl_dist_pct": -0.43,
-      "age_min": 931.8,
+      "tp_dist_pct": 6.85,
+      "sl_dist_pct": -0.33,
+      "age_min": 940.5,
       "trail_armed": false
     }
   ],
   "recent_trades": [
-    {
-      "strategy": "Momentum-Break",
-      "symbol": "ATH/USDT",
-      "result": "LOSS",
-      "pnl_pct": -3.077,
-      "entry": 0.002724,
-      "exit": 0.002808,
-      "chg_pct": 3.077,
-      "candles": 83,
-      "exit_reason": "sl"
-    },
     {
       "strategy": "Momentum-Break",
       "symbol": "AXS/USDT",
@@ -288,16 +261,27 @@
       "chg_pct": 0.12,
       "candles": 403,
       "exit_reason": "sl"
+    },
+    {
+      "strategy": "Momentum-Break",
+      "symbol": "ATOM/USDT",
+      "result": "LOSS",
+      "pnl_pct": -0.12,
+      "entry": 0.945,
+      "exit": 0.946134,
+      "chg_pct": 0.12,
+      "candles": 410,
+      "exit_reason": "sl"
     }
   ],
   "tuner": {
-    "ts": 1798382137894,
-    "n": 104,
+    "ts": 1798382678088,
+    "n": 105,
     "overall": {
-      "n": 104,
-      "wr": 28.8,
-      "exp": -0.00071,
-      "tot": -0.074
+      "n": 105,
+      "wr": 28.6,
+      "exp": -0.00072,
+      "tot": -0.075
     },
     "sides": {
       "long": {
@@ -311,10 +295,10 @@
         "long_sum": -0.3329
       },
       "short": {
-        "n": 104,
-        "wr": 28.8,
-        "exp": -0.00071,
-        "tot": -0.074,
+        "n": 105,
+        "wr": 28.6,
+        "exp": -0.00072,
+        "tot": -0.075,
         "banned": false,
         "long_n": 612,
         "long_wr": 45.588235294117645,
@@ -325,20 +309,20 @@
       {
         "kind": "overall",
         "msg": "system is net negative",
-        "n": 104,
-        "exp": -0.00071
+        "n": 105,
+        "exp": -0.00072
       },
       {
         "kind": "insufficient_sample",
         "strategy": "Momentum-Break",
-        "n": 104,
+        "n": 105,
         "long_n": 0,
         "msg": "quarantine blocked: not negative in the long window"
       },
       {
         "kind": "insufficient_sample",
         "side": "short",
-        "n": 104,
+        "n": 105,
         "long_n": 612,
         "msg": "short-side ban blocked: not negative in the long window"
       }
@@ -355,8 +339,8 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "widen",
@@ -369,15 +353,15 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "skip_quarantine",
         "strategy": "Momentum-Break",
-        "n": 104,
-        "wr": 28.8,
-        "exp": -0.00071,
+        "n": 105,
+        "wr": 28.6,
+        "exp": -0.00072,
         "long_n": 0,
         "long_wr": 0.0,
         "long_sum": 0.0,
@@ -394,8 +378,8 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "widen",
@@ -408,8 +392,8 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "widen",
@@ -422,8 +406,8 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "widen",
@@ -436,8 +420,8 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "widen",
@@ -450,8 +434,8 @@
           2.8,
           2.5
         ],
-        "tp_pct": 1.03,
-        "sl_pct": 0.92
+        "tp_pct": 1.02,
+        "sl_pct": 0.91
       },
       {
         "action": "widen",
@@ -470,9 +454,9 @@
       {
         "action": "skip_ban_side",
         "side": "short",
-        "n": 104,
-        "wr": 28.8,
-        "exp": -0.00071,
+        "n": 105,
+        "wr": 28.6,
+        "exp": -0.00072,
         "long_n": 612,
         "long_wr": 45.588235294117645,
         "long_sum": 0.5471,
@@ -492,23 +476,23 @@
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
       {
         "uid": "1UtA1u3v",
         "name": "Momentum-Break",
-        "n": 104,
-        "wr": 28.8,
-        "exp": -0.00071,
-        "tot": -0.074,
+        "n": 105,
+        "wr": 28.6,
+        "exp": -0.00072,
+        "tot": -0.075,
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
@@ -522,8 +506,8 @@
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
@@ -537,8 +521,8 @@
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
@@ -552,8 +536,8 @@
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
@@ -567,8 +551,8 @@
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
@@ -582,8 +566,8 @@
         "tp": 2.8,
         "sl": 2.5,
         "ap": 0.366,
-        "tp_pct": 1.03,
-        "sl_pct": 0.92,
+        "tp_pct": 1.02,
+        "sl_pct": 0.91,
         "src": "widen",
         "quarantined": false
       },
@@ -629,14 +613,14 @@
     },
     {
       "symbol": "ATOM/USDT",
-      "n": 4,
+      "n": 5,
       "wins": 2,
-      "losses": 2,
+      "losses": 3,
       "gross_win": 8.04,
-      "gross_loss": -0.23,
-      "net": 7.81,
-      "avg": 1.95,
-      "avg_pct": 1.63
+      "gross_loss": -0.37,
+      "net": 7.66,
+      "avg": 1.53,
+      "avg_pct": 1.28
     },
     {
       "symbol": "CFX/USDT",
