@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29 01:42 UTC",
+  "date": "2026-12-29 01:54 UTC",
   "cash": 9704.71,
   "equity": 9975.49,
   "pnl": -10.35,
@@ -9,7 +9,7 @@
   "realized_usd": -8.93,
   "unrealized_usd": -1.42,
   "open_value_usd": 270.78,
-  "legacy_usd": -14.17,
+  "legacy_usd": -14.16,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.51,
   "sane_closed": 122,
@@ -119,14 +119,14 @@
       "symbol": "CFX/USDT",
       "side": "SHORT",
       "entry": 0.02884,
-      "current": 0.02908,
-      "pnl_pct": -0.83,
-      "chg_pct": 0.83,
+      "current": 0.02906,
+      "pnl_pct": -0.76,
+      "chg_pct": 0.76,
       "tp": 0.02762505170800982,
       "sl": 0.02975121121899264,
-      "tp_dist_pct": 5.0,
-      "sl_dist_pct": -2.31,
-      "age_min": 1569.5,
+      "tp_dist_pct": 4.94,
+      "sl_dist_pct": -2.38,
+      "age_min": 1581.5,
       "trail_armed": false
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.006602418992141654,
       "tp_dist_pct": 5.37,
       "sl_dist_pct": -4.3,
-      "age_min": 1569.7,
+      "age_min": 1581.8,
       "trail_armed": false
     },
     {
@@ -151,14 +151,14 @@
       "symbol": "GRT/USDT",
       "side": "SHORT",
       "entry": 0.01326,
-      "current": 0.01336,
-      "pnl_pct": -0.75,
-      "chg_pct": 0.75,
+      "current": 0.01337,
+      "pnl_pct": -0.83,
+      "chg_pct": 0.83,
       "tp": 0.012676467967302535,
       "sl": 0.013697649024523096,
-      "tp_dist_pct": 5.12,
-      "sl_dist_pct": -2.53,
-      "age_min": 1275.1,
+      "tp_dist_pct": 5.19,
+      "sl_dist_pct": -2.45,
+      "age_min": 1287.4,
       "trail_armed": false
     }
   ],
@@ -275,7 +275,7 @@
     }
   ],
   "tuner": {
-    "ts": 1798508528429,
+    "ts": 1798509229167,
     "n": 122,
     "overall": {
       "n": 122,
