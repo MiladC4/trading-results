@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-29 13:25 UTC",
+  "date": "2026-12-29 13:35 UTC",
   "cash": 9377.52,
-  "equity": 9974.13,
-  "pnl": -9.38,
-  "pnl_pct": -0.09,
+  "equity": 9974.41,
+  "pnl": -9.67,
+  "pnl_pct": -0.1,
   "open_positions": 5,
   "closed_trades": 122,
   "realized_usd": -8.93,
-  "unrealized_usd": -0.46,
-  "open_value_usd": 596.61,
-  "legacy_usd": -16.49,
+  "unrealized_usd": -0.74,
+  "open_value_usd": 596.89,
+  "legacy_usd": -15.92,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.51,
   "sane_closed": 122,
@@ -126,7 +126,7 @@
       "sl": 0.02975121121899264,
       "tp_dist_pct": 4.44,
       "sl_dist_pct": -2.91,
-      "age_min": 2271.9,
+      "age_min": 2282.0,
       "trail_armed": false
     },
     {
@@ -140,9 +140,9 @@
       "chg_pct": -0.63,
       "tp": 0.005990108010477795,
       "sl": 0.006602418992141654,
-      "tp_dist_pct": 4.92,
-      "sl_dist_pct": -4.81,
-      "age_min": 2272.1,
+      "tp_dist_pct": 5.07,
+      "sl_dist_pct": -4.63,
+      "age_min": 2282.2,
       "trail_armed": false
     },
     {
@@ -151,14 +151,14 @@
       "symbol": "GRT/USDT",
       "side": "SHORT",
       "entry": 0.01326,
-      "current": 0.01322,
-      "pnl_pct": 0.3,
-      "chg_pct": -0.3,
+      "current": 0.01323,
+      "pnl_pct": 0.23,
+      "chg_pct": -0.23,
       "tp": 0.012676467967302535,
       "sl": 0.013697649024523096,
-      "tp_dist_pct": 4.11,
-      "sl_dist_pct": -3.61,
-      "age_min": 1977.5,
+      "tp_dist_pct": 4.18,
+      "sl_dist_pct": -3.53,
+      "age_min": 1987.6,
       "trail_armed": false
     },
     {
@@ -167,14 +167,14 @@
       "symbol": "BCH/USDT",
       "side": "SHORT",
       "entry": 180.6,
-      "current": 180.7,
-      "pnl_pct": -0.06,
-      "chg_pct": 0.06,
+      "current": 180.8,
+      "pnl_pct": -0.11,
+      "chg_pct": 0.11,
       "tp": 176.64523635448265,
       "sl": 183.566072734138,
-      "tp_dist_pct": 2.24,
-      "sl_dist_pct": -1.59,
-      "age_min": 15.5,
+      "tp_dist_pct": 2.3,
+      "sl_dist_pct": -1.53,
+      "age_min": 25.6,
       "trail_armed": false
     },
     {
@@ -190,7 +190,7 @@
       "sl": 0.11191025474767341,
       "tp_dist_pct": 3.76,
       "sl_dist_pct": -1.55,
-      "age_min": 15.6,
+      "age_min": 25.7,
       "trail_armed": false
     }
   ],
@@ -307,7 +307,7 @@
     }
   ],
   "tuner": {
-    "ts": 1798550660047,
+    "ts": 1798551263662,
     "n": 122,
     "overall": {
       "n": 122,
