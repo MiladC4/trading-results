@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29 00:30 UTC",
+  "date": "2026-12-29 00:32 UTC",
   "cash": 9631.54,
   "equity": 9973.68,
   "pnl": -8.45,
@@ -126,7 +126,7 @@
       "sl": 0.02975121121899264,
       "tp_dist_pct": 4.74,
       "sl_dist_pct": -2.59,
-      "age_min": 1497.7,
+      "age_min": 1499.1,
       "trail_armed": false
     },
     {
@@ -142,7 +142,7 @@
       "sl": 0.006602418992141654,
       "tp_dist_pct": 6.11,
       "sl_dist_pct": -3.49,
-      "age_min": 1497.9,
+      "age_min": 1499.3,
       "trail_armed": false
     },
     {
@@ -158,7 +158,7 @@
       "sl": 0.1313869159722642,
       "tp_dist_pct": 3.56,
       "sl_dist_pct": -6.65,
-      "age_min": 1498.0,
+      "age_min": 1499.4,
       "trail_armed": true
     },
     {
@@ -174,7 +174,7 @@
       "sl": 0.013697649024523096,
       "tp_dist_pct": 4.62,
       "sl_dist_pct": -3.07,
-      "age_min": 1203.5,
+      "age_min": 1204.8,
       "trail_armed": false
     }
   ],
@@ -291,7 +291,7 @@
     }
   ],
   "tuner": {
-    "ts": 1798503328399,
+    "ts": 1798504278229,
     "n": 121,
     "overall": {
       "n": 121,
