@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سیگنال‌های DIV — 1h</title>
+<meta http-equiv="refresh" content="600">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#21262d;--tx:#c9d1d9;--dim:#8b949e;
+        --green:#3fb950;--red:#f85149;--gold:#d29922}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;margin:0;padding:16px}
+  .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  h1{font-size:20px;margin:0}
+  .upd{color:var(--dim);font-size:12px}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+  th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--dim);font-weight:600;font-size:12px;background:#10151c;position:sticky;top:0;cursor:pointer;user-select:none}
+  th.on{color:#e6edf3}
+  .frow{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .frow input{background:var(--card);border:1px solid #30363d;border-radius:8px;color:var(--tx);
+      font-family:inherit;font-size:13px;padding:7px 12px;width:200px;outline:none}
+  .frow .fc{color:var(--dim);font-size:12px}
+  .frow button{padding:6px 12px;font-size:12px}
+  tr:last-child td{border-bottom:none}
+  .long{color:var(--green);font-weight:700}
+  .short{color:var(--red);font-weight:700}
+  .pos{color:var(--green);font-weight:700}
+  .neg{color:var(--red);font-weight:700}
+  .rb{color:var(--gold);font-weight:700}
+  .sym{color:#e6edf3;font-weight:600}
+  .tp{color:var(--gold)}
+  .sl{color:var(--red)}
+  .num{font-variant-numeric:tabular-nums}
+  .pager{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px}
+  button{background:#21262d;color:var(--tx);border:1px solid #30363d;border-radius:8px;
+         padding:8px 18px;font-family:inherit;font-size:13px;cursor:pointer}
+  button:hover:not(:disabled){background:#30363d}
+  button:disabled{opacity:.35;cursor:default}
+  .pg{color:var(--dim);font-size:13px}
+  .empty{padding:40px;text-align:center;color:var(--dim)}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;
+       padding:8px 14px;min-width:104px;text-align:center}
+  .box .v{font-size:17px;font-weight:700}
+  .box .l{font-size:11px;color:var(--dim);margin-top:2px}
+  .trend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:10px;
+        padding:6px 12px;font-size:12px;color:var(--dim)}
+  .chip b{font-weight:700}
+  .chip .lg{color:var(--green)} .chip .sh{color:var(--red)}
+  .hmwrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  .hmt{font-size:12px;color:var(--dim);margin-bottom:10px}
+  .hrel{position:relative}
+  #hsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #hsvg polyline{fill:none;stroke:rgba(210,153,34,.5);stroke-width:2px;vector-effect:non-scaling-stroke}
+  #hm{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;direction:ltr}
+  #hm i{aspect-ratio:1;border-radius:5px;cursor:pointer;display:block;min-width:0}
+  #hm i.hg{background:#22c55e}#hm i.hgd{background:#234d2e}
+  #hm i.hr{background:#ef4444}#hm i.hrd{background:#4d2326}
+  #hm i.h0{background:#3a4150}
+  #hm i.dL::after,#hm i.dS::after{content:'';display:block;width:6px;height:6px;border-radius:50%;margin:26% auto 0}
+  #hm i.dL::after{background:#22c55e}
+  #hm i.dS::after{background:#ef4444}
+  #hm i.now{box-shadow:0 0 0 2px #e6edf3,0 0 12px 2px var(--gold)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--dim);align-items:center}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:5px;vertical-align:-2px}
+  @media(max-width:600px){th,td{padding:6px 6px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>🎯 سیگنال‌های DIV — تایم‌فریم ۱ ساعته</h1>
+  <span class="upd" id="upd"></span>
+</div>
+<div class="stats" id="stats"></div>
+<div class="trend" id="trend"></div>
+<div class="trend" id="hours"></div>
+<div class="hmwrap">
+  <div class="hmt">🗺️ نقشهٔ حرارتی سیگنال‌ها — ۱۵۰ اخیر؛ شروع مسیر = مربع درخشان (الان، راست-بالا) = ردیف اول جدول</div>
+  <div class="hrel"><svg id="hsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="hline" points=""/></svg><div id="hm"></div></div>
+  <div class="legend">
+    <span><i class="hg"></i> لانگ موفق</span><span><i class="hgd"></i> لانگ ناموفق/خنثی</span>
+    <span><i class="hr"></i> شورت موفق</span><span><i class="hrd"></i> شورت ناموفق/خنثی</span>
+    <span><i class="h0"></i> در انتظار</span>
+    <span id="hstat" class="dim"></span>
+  </div>
+</div>
+<div class="frow">
+  <input id="qf" placeholder="🔍 فیلتر کوین… (مثلاً BTC یا VVV)">
+  <button id="qx" onclick="clr()">✕ پاک</button>
+  <span class="fc" id="fc"></span>
+</div>
+<div class="wrap">
+  <table>
+    <thead><tr>
+      <th id="h_ts" onclick="setSort('ts')" title="لحظهٔ ورود = بسته‌شدن کندل سیگنال">زمان ورود (تهران)</th>
+      <th id="h_dir" onclick="setSort('dir')">جهت</th>
+      <th id="h_sym" onclick="setSort('sym')">کوین</th>
+      <th id="h_vol" onclick="setSort('vol')" title="نوسان کوین: ATR% کندل ۱ساعته — H≥۱.۶٪ | M ۱-۱.۶٪ | L<۱٪">نوسان</th>
+      <th id="h_entry" onclick="setSort('entry')">قیمت ورود</th>
+      <th>TP (۱٪ ثابت)</th><th>حدضرر (۲٫۵٪ ثابت)</th>
+      <th>قیمت لحظه‌ای</th>
+      <th id="h_pct" onclick="setSort('pct')">٪ تغییر</th>
+      <th id="h_res" onclick="setSort('res')">نتیجه</th>
+      <th id="h_bars" onclick="setSort('bars')">کندل تا نتیجه</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+<div class="pager">
+  <button id="prev">قبلی</button>
+  <span class="pg" id="pg"></span>
+  <button id="next">بعدی</button>
+</div>
+<div class="head" style="margin-top:20px">
+  <h2 style="font-size:16px;margin:0">🏆 ۳۰ کوین برتر (بر اساس PnL جمعی)</h2>
+</div>
+<div class="wrap">
+  <table>
+    <thead><tr>
+      <th id="ch_sym" onclick="cset('sym')">کوین</th>
+      <th id="ch_vol" onclick="cset('vol')" title="نوسان غالب: حرف پرتکرارِ سیگنال‌های این کوین — H≥۱.۶٪ | M ۱-۱.۶٪ | L<۱٪">نوسان</th>
+      <th id="ch_n" onclick="cset('n')">سیگنال</th>
+      <th id="ch_w" onclick="cset('w')">✅</th>
+      <th id="ch_l" onclick="cset('l')">❌</th>
+      <th id="ch_wr" onclick="cset('wr')">وین‌ریت</th>
+      <th id="ch_pnl" onclick="cset('pnl')">PnL (٪)</th>
+    </tr></thead>
+    <tbody id="ctb"></tbody>
+  </table>
+</div>
+<script>
+let SIGS=[],PAGE=0,SKEY='ts',SDIR=-1,FILT='';
+const PP=60;
+const RR={tp:0,sl:1,rebound:2,open:3};
+function setSort(k){
+  if(SKEY===k)SDIR*=-1;else{SKEY=k;SDIR=(k==='ts'||k==='res')?-1:1}
+  PAGE=0;render();
+}
+function clr(){FILT='';document.getElementById('qf').value='';PAGE=0;render()}
+function setF(sym){
+  FILT=(FILT===sym)?'':sym;
+  document.getElementById('qf').value=FILT;
+  PAGE=0;render();
+}
+document.getElementById('qf').addEventListener('input',e=>{
+  FILT=e.target.value.trim().toUpperCase();PAGE=0;render()});
+function view(){
+  let v=SIGS.filter(s=>!FILT||s.sym.toUpperCase().includes(FILT));
+  const gv=s=>({ts:s.ts,dir:s.dir,sym:s.sym,entry:s.entry,
+    pct:s.pct==null?-1e12:s.pct,res:RR[s.result]??9,bars:s.bars==null?1e12:s.bars,
+    vol:{H:2,M:1,L:0}[s.vol]??-1}[SKEY]);
+  v.sort((a,b)=>{const x=gv(a),y=gv(b);
+    return (typeof x==='string'?String(x).localeCompare(String(y)):x-y)*SDIR});
+  return v;
+}
+function hdr(){
+  const map={ts:'h_ts',dir:'h_dir',sym:'h_sym',entry:'h_entry',pct:'h_pct',res:'h_res',bars:'h_bars',vol:'h_vol'};
+  for(const k in map){const el=document.getElementById(map[k]);
+    el.classList.toggle('on',SKEY===k);
+    el.innerHTML=el.innerHTML.replace(/ [▲▼]$/,'')+(SKEY===k?(SDIR===1?' ▲':' ▼'):'')}
+}
+function fa2(n){return n==null?'—':(+n).toLocaleString('en-US',{maximumFractionDigits:8})}
+function tehran(ts){const d=new Date(ts+3600000+3.5*3600*1000);
+  return d.toISOString().slice(0,16).replace('T',' ')}
+const RES={tp:'✅',sl:'❌',rebound:'●',open:'⏳'};
+function box(l,v,cls,tip){return '<div class="box"'+(tip?' title="'+tip+'"':'')+
+  '><div class="v '+(cls||'')+'">'+v+'</div><div class="l">'+l+'</div></div>'}
+function stats(){
+  if(!SIGS.length)return;
+  const n=r=>SIGS.filter(s=>s.result===r).length;
+  const ntp=n('tp'),nsl=n('sl'),nrb=n('rebound'),nop=n('open');
+  const wr=ntp+nsl>0?Math.round(ntp/(ntp+nsl)*100):null;
+  const wrCls=wr==null?'':(wr>=50?'pos':'neg');
+  const E=ntp+nsl>0?(0.4*ntp-nsl)/(ntp+nsl):null;  // برد=+۰٫۴R (TP۱٪/SL۲٫۵٪)  // زودتر تعریف — TDZ
+  // PnL٪ واقعی: هر برد +فاصلهٔ حدضرر خودش، هر باخت −همان؛ خنثی و باز حذف
+  let pnl=0; const wpct=[],lpct=[];
+  SIGS.forEach(s=>{if(s.result!=='tp'&&s.result!=='sl')return;
+    const risk=s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
+    if(s.result==='tp'){pnl+=1.0;wpct.push(1.0)}else{pnl-=2.5;lpct.push(2.5)}});
+  pnl=Math.round(pnl*10)/10;
+  const avgW=wpct.length?Math.round(wpct.reduce((a,b)=>a+b,0)/wpct.length*100)/100:null;
+  const avgL=lpct.length?Math.round(lpct.reduce((a,b)=>a+b,0)/lpct.length*100)/100:null;
+  const mxW=wpct.length?Math.max(...wpct):null,mxL=lpct.length?Math.max(...lpct):null;
+  const Ereal=(wpct.length+lpct.length)?Math.round(pnl/(wpct.length+lpct.length)*100)/100:null;
+  // پنج متریک تحلیلی
+  const sw=wpct.reduce((a,b)=>a+b,0), sl2=lpct.reduce((a,b)=>a+b,0);
+  const PF=sl2>0?Math.round(sw/sl2*100)/100:null; // جمع ٪ سود بردها ÷ جمع ٪ ضرر باخت‌ها
+  const FEE=0.25;
+  const Efee=Ereal==null?null:Math.round((Ereal-FEE)*100)/100;
+  const riskf=s=>s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
+  const Ed=d=>{const a=SIGS.filter(s=>s.dir===d&&(s.result==='tp'||s.result==='sl'));
+    if(!a.length)return null;
+    const p=a.reduce((acc,s)=>acc+(s.result==='tp'?1.0:-2.5),0);
+    return Math.round(p/a.length*100)/100};
+  const nr=(nrb+nsl)?Math.round(nrb/(nrb+nsl)*100):null;
+  const conc=(()=>{const g={};SIGS.forEach(s=>{if(s.result!=='tp'&&s.result!=='sl')return;
+      g[s.sym]=(g[s.sym]||0)+(s.result==='tp'?riskf(s):-riskf(s))});
+    const tot=Math.abs(Object.values(g).reduce((a,b)=>a+b,0));
+    if(!tot)return null;
+    const t5=Object.values(g).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);
+    return Math.round(Math.abs(t5)/tot*100)})();
+  // وین‌ریت به تفکیک جهت
+  const wrd=d=>{const w=SIGS.filter(s=>s.dir===d&&s.result==='tp').length,
+    l=SIGS.filter(s=>s.dir===d&&s.result==='sl').length;
+    return w+l>0?Math.round(w/(w+l)*100)+'٪ ('+(w+l)+')':'—'};
+  // وین‌ریت ۷ روز اخیر
+  const wk=SIGS.filter(s=>s.ts>Date.now()-7*86400e3&&(s.result==='tp'||s.result==='sl'));
+  const wr7=wk.length?Math.round(wk.filter(s=>s.result==='tp').length/wk.length*100)+'٪ ('+wk.length+')':'—';
+  // سیگنال‌های باز
+  const op=SIGS.filter(s=>s.result==='open'&&s.pct!=null);
+  const opAvg=op.length?Math.round(op.reduce((a,s)=>a+s.pct,0)/op.length*10)/10:null;
+  const opCls=opAvg==null?'':(opAvg>=0?'pos':'neg');
+  // وین‌ریت به تفکیک نوسان کوین (H/M/L — ATR% لحظهٔ صدور)
+  const wrv=v=>{const a=SIGS.filter(s=>s.vol===v&&(s.result==='tp'||s.result==='sl'));
+    return a.length?Math.round(a.filter(s=>s.result==='tp').length/a.length*100)+'٪ ('+a.length+')':'—'};
+  document.getElementById('stats').innerHTML=
+    box('وین‌ریت نوسان زیاد (H)',wrv('H'),null,'ATR% ≥ ۱.۶ — سود هر برد بزرگ‌تر (فاصلهٔ حدضرر بیشتر)')+
+    box('وین‌ریت نوسان متوسط (M)',wrv('M'),null,'ATR% ۱ تا ۱.۶')+
+    box('وین‌ریت نوسان کم (L)',wrv('L'),null,'ATR% < ۱ — سود هر برد کوچک‌تر')+
+    box('کل سیگنال‌ها',SIGS.length)+
+    box('✅ موفق (TP1)',ntp,'pos')+
+    box('❌ ناموفق (حدضرر)',nsl,'neg')+
+    box('● خنثی (برگشت)',nrb,'rb')+
+    box('⏳ در جریان',nop)+
+    box('وین‌ریت (بدون خنثی)',wr==null?'—':wr+'٪',wrCls)+
+    box('Profit Factor',PF==null?'—':PF.toFixed(2),PF==null?'':(PF>=1?'pos':'neg'),'جمع ٪ سود بردها ÷ جمع ٪ ضرر باخت‌ها — بالای ۱ = سودده')+
+    box('E خالص بعد از کارمزد',Efee==null?'—':(Efee>=0?'+':'')+Efee+'٪',Efee==null?'':(Efee>=0?'pos':'neg'),'میانگین ٪ هر معامله − ۰.۲۵٪ کارمزد+لغزش LBank — عددی که برای پول واقعی مهم است')+
+    box('E لانگ',Ed(1)==null?'—':(Ed(1)>=0?'+':'')+Ed(1)+'٪',Ed(1)==null?'':(Ed(1)>=0?'pos':'neg'),'میانگین ٪ واقعی هر سیگنال لانگ')+
+    box('E شورت',Ed(-1)==null?'—':(Ed(-1)>=0?'+':'')+Ed(-1)+'٪',Ed(-1)==null?'':(Ed(-1)>=0?'pos':'neg'),'میانگین ٪ واقعی هر سیگنال شورت')+
+    box('نرخ برگشت ●',nr==null?'—':nr+'٪','rb','از هر ۱۰۰ حدضرر، چندتا تا ۳۰ کندل به TP1 برگشتند — پتانسیل ورود مجدد')+
+    box('غلظت PnL (top-5)',conc==null?'—':conc+'٪',null,'چند٪ از |PnL| کل ساختهٔ ۵ کوین اول است — بالای ~۸۰ = ریسک تمرکز')+
+    box('PnL جمعی (مجموع ٪ واقعی)',(pnl>0?'+':'')+pnl+'٪',pnl>=0?'pos':'neg','هر برد +فاصلهٔ حدضرر خودش، هر باخت −همان؛ خنثی حساب نمی‌شود')+
+    box('میانگین ٪ هر معاملهٔ بسته‌شده',Ereal==null?'—':(Ereal>=0?'+':'')+Ereal+'٪',Ereal==null?'':(Ereal>=0?'pos':'neg'),'PnL ÷ تعداد معاملات بسته‌شده — سود و ضرر واقعی هر کدام')+
+    box('میانگین سود هر برد',avgW==null?'—':'+'+avgW+'٪','pos','بین بردها متغیر است: حداقل تا حداکثر')+
+    box('میانگین ضرر هر باخت',avgL==null?'—':'-'+avgL+'٪','neg','فاصلهٔ حدضرر هر سیگنال')+
+    box('بزرگ‌ترین برد',mxW==null?'—':'+'+mxW.toFixed(2)+'٪','pos')+
+    box('بزرگ‌ترین باخت',mxL==null?'—':'-'+mxL.toFixed(2)+'٪','neg')+
+    box('امید ریاضی (R نرمال‌شده)',E==null?'—':(E>=0?'+':'')+E.toFixed(2)+'R',E==null?'':(E>=0?'pos':'neg'),'برد=+۰٫۴R (TP ۱٪ در برابر SL ۲٫۵٪) و باخت=−۱R — مقایسهٔ پایدار در طول زمان')+
+    box('وین‌ریت لانگ',wrd(1))+
+    box('وین‌ریت شرت',wrd(-1))+
+    box('وین‌ریت ۷ روز اخیر',wr7)+
+    box('باز: میانگین ٪ لحظه‌ای',op.length?(opAvg>0?'+':'')+opAvg+'٪ ('+op.length+')':'—',opCls);
+  // دراودان: موفق‌ها = عمیق‌ترین افت مسیر تا TP1 | ناموفق‌ها = اوج سود قبل از حدضرر
+  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
+  const maeW=d=>avg(SIGS.filter(s=>s.result==='tp'&&s.mae!=null&&(d==null||s.dir===d)).map(s=>s.mae));
+  const mfeL=d=>avg(SIGS.filter(s=>s.result==='sl'&&s.mfe!=null&&(d==null||s.dir===d)).map(s=>s.mfe));
+  const maeR=avg(SIGS.filter(s=>s.result==='rebound'&&s.mae!=null).map(s=>s.mae));
+  const dd=(l,v,t)=>box(l,v==null?'—':'-'+v+'٪','neg',t);
+  document.getElementById('stats').innerHTML+=
+    dd('DD لانگ موفق (میانگین)',maeW(1),'بیشترین افت منفی قبل از رسیدن به TP1')+
+    dd('DD شرت موفق (میانگین)',maeW(-1),'بیشترین رشد علیه معامله قبل از TP1')+
+    dd('DD کل موفق (میانگین)',maeW(null),'میانگین عمق افت در مسیر تا TP1')+
+    dd('اوج سود قبل از ضرر — لانگ',mfeL(1),'بیشترین سودی که قبل از خوردن حدضرر دید و از دست رفت')+
+    dd('اوج سود قبل از ضرر — شرت',mfeL(-1),'بیشترین سودی که قبل از خوردن حدضرر دید و از دست رفت')+
+    dd('اوج سود قبل از ضرر — کل',mfeL(null),'میانگین سود ازدست‌رفته قبل از حدضرر')+
+    dd('DD خنثی ● (میانگین)',maeR,'بیشترین افت تا رسیدن نهایی به TP1 بعد از حدضرر');
+  // میانگین کندل ۱ساعته تا نتیجه
+  const barsAvg=r=>avg(SIGS.filter(s=>s.result===r&&s.bars!=null).map(s=>s.bars));
+  document.getElementById('stats').innerHTML+=
+    box('میانگین کندل تا نتیجه — موفق',barsAvg('tp')==null?'—':barsAvg('tp')+' کندل','pos','میانگین کندل ۱ساعته از ورود تا TP1')+
+    box('میانگین کندل تا نتیجه — ناموفق',barsAvg('sl')==null?'—':barsAvg('sl')+' کندل','neg','میانگین کندل ۱ساعته از ورود تا حدضرر')+
+    box('میانگین کندل تا نتیجه — خنثی',barsAvg('rebound')==null?'—':barsAvg('rebound')+' کندل','rb','میانگین کندل تا TP1 بعد از حدضرر');
+  // خوشه‌های ساعتی: سیگنال‌های هم‌ساعت یک شرط‌اند نه چند شرط مستقل
+  const cl={};
+  SIGS.forEach(s=>{(cl[s.ts]=cl[s.ts]||[]).push(s)});
+  const maxN=Math.max(...Object.values(cl).map(a=>a.length));
+  let cw=0,cL=0;
+  Object.values(cl).forEach(a=>{
+    const t=a.filter(s=>s.result==='tp').length,l=a.filter(s=>s.result==='sl').length;
+    if(t===l)return;
+    if(t>l)cw++;else cL++;
+  });
+  const cwr=cw+cL>0?Math.round(cw/(cw+cL)*100):null;
+  // حداکثر باخت متوالی
+  let mxStreak=0,cStreak=0;
+  SIGS.slice().sort((a,b)=>a.ts-b.ts).forEach(s=>{
+    if(s.result==='sl'){cStreak++;mxStreak=Math.max(mxStreak,cStreak)}
+    else if(s.result==='tp')cStreak=0;
+  });
+  document.getElementById('stats').innerHTML+=
+    box('امید ریاضی هر سیگنال',E==null?'—':(E>=0?'+':'')+E.toFixed(2)+'R',E==null?'':(E>=0?'pos':'neg'),'میانگین سود هر سیگنال بر حسب R — بدون خنثی')+
+    box('بیشترین سیگنال هم‌زمان (یک ساعت)',maxN+' (≈'+maxN+'R)','neg','سیگنال‌های هم‌ساعت یک جهتِ بازارند، نه معاملات مستقل — اکسپوژر هم‌زمان')+
+    box('وین‌ریت خوشه‌محور (هر ساعت = ۱ شرط)',cwr==null?'—':cwr+'٪ ('+(cw+cL)+')',cwr==null?'':(cwr>=50?'pos':'neg'),'هر ساعت سیگنالی یک تصمیم حساب می‌شود')+
+    box('حداکثر باخت متوالی',mxStreak||'—','neg','برای سایز پوزیشن: بدترین رگبار ضرر پشت‌سرهم');
+  if(maxN>=5)document.getElementById('trend').innerHTML+=
+    '<div class="chip"><b class="sh">⚠️ ریسک خوشه: '+maxN+' سیگنال در یک ساعت صادر شده — اگر آن ساعت حدضرر می‌خورد ≈'+maxN+'R یکجا از دست می‌رفت. سایز هر پوزیشن را با همین تقسیم کن.</b></div>';
+  // وین‌ریت به تفکیک ساعت صدور (تهران)
+  const hr={};
+  SIGS.forEach(s=>{
+    if(s.result!=='tp'&&s.result!=='sl')return;
+    const h=Math.floor(((s.ts+3.5*3600*1000)%86400000)/3600000);
+    (hr[h]=hr[h]||{w:0,l:0});
+    s.result==='tp'?hr[h].w++:hr[h].l++;
+  });
+  const hrs=Object.keys(hr).map(Number).sort((a,b)=>a-b)
+    .filter(h=>hr[h].w+hr[h].l>=3)
+    .map(h=>{const t=hr[h],w2=Math.round(t.w/(t.w+t.l)*100);
+      return '<div class="chip">ساعت '+h+':۰۰ تهران — '+(t.w+t.l)+' نتیجه، وین‌ریت <b class="'+(w2>=50?'lg':'sh')+'">'+w2+'٪</b></div>'}).join('');
+  document.getElementById('hours').innerHTML=
+    '<div class="chip"><b>وین‌ریت به تفکیک ساعت صدور (تهران — حداقل ۳ نتیجه)</b></div>'+(hrs||'<div class="chip">هنوز دیتای کافی نیست</div>');
+  // روند بازار: سهم لانگ/شرت در سیگنال‌های اخیر (بر اساس زمان صدور)
+  const sorted=SIGS.slice().sort((a,b)=>b.ts-a.ts);
+  const tr=[20,30,50].map(N=>{
+    const seg=sorted.slice(0,N);
+    if(!seg.length)return'';
+    const lg=Math.round(seg.filter(s=>s.dir===1).length/seg.length*100);
+    return '<div class="chip">آخرین '+seg.length+' سیگنال: <b class="lg">'+lg+'٪ لانگ</b> / <b class="sh">'+(100-lg)+'٪ شرت</b></div>';
+  }).join('');
+  document.getElementById('trend').innerHTML=tr+
+    '<div class="chip">↑ ↑ سهم لانگِ در حال رشد = بازگشت بازار از نزولی به صعودی (و برعکس)</div>';
+}
+function render(){
+  hdr();
+  const V=view();
+  const tb=document.getElementById('tb');
+  document.getElementById('fc').textContent=FILT?('فیلتر: '+FILT+' — '+V.length+' سیگنال'):'';
+  if(!V.length){tb.innerHTML='<tr><td colspan="10" class="empty">'+(FILT?'سیگنالی برای این فیلتر نیست':'هنوز سیگنالی ثبت نشده — به‌محض صدور DIV معتبر اینجا می‌آید')+'</td></tr>';
+    document.getElementById('pg').textContent='';return}
+  const max=Math.max(0,Math.ceil(V.length/PP)-1);
+  PAGE=Math.min(PAGE,max);
+  const rows=V.slice(PAGE*PP,(PAGE+1)*PP);
+tb.innerHTML=rows.map(s=>{
+  const dirCls=s.dir===1?'long':'short',dirTxt=s.dir===1?'لانگ':'شرت';
+  const pct=s.pct, pctCls=pct==null?'':(pct>=0?'pos':'neg'),
+        pctTxt=pct==null?'—':(pct>0?'+':'')+pct+'٪';
+  const rCls=s.result==='tp'?'pos':(s.result==='rebound'?'rb':(s.result==='sl'?'neg':''));
+  const rIcon=RES[s.result]||'⏳';
+  const volCls=s.vol==='H'?'tp':(s.vol==='L'?'':'sym');
+  const vTxt=s.vol||'—';
+  const rTip={tp:'به TP1 رسید',sl:'حدضرر خورد (TP1 در ۳۰ کندل نرسید)',
+              rebound:'حدضرر خورد ولی تا ۳۰ کندل به TP1 رسید',open:'در جریان'}[s.result]||'در جریان';
+  return '<tr>'+
+    '<td class="num">'+tehran(s.ts)+'</td>'+
+    '<td class="'+dirCls+'">'+dirTxt+'</td>'+
+    '<td class="sym" style="cursor:pointer" onclick="setF(\''+s.sym.replace(/'/g,'')+'\')">'+s.sym.replace('/USDT','')+'</td>'+
+    '<td class="'+volCls+'" style="font-weight:700" title="ATR% کندل ۱ساعته — H≥۱.۶٪ | M ۱-۱.۶٪ | L<۱٪">'+vTxt+'</td>'+
+    '<td class="num">'+fa2(s.entry)+'</td>'+
+    '<td class="tp num">'+fa2(s.t1)+'</td>'+
+    '<td class="sl num">'+fa2(s.stop)+'</td>'+
+    '<td class="num">'+fa2(s.now)+'</td>'+
+    '<td class="'+pctCls+' num">'+pctTxt+'</td>'+
+    '<td class="'+rCls+'" title="'+rTip+'">'+rIcon+'</td>'+
+    '<td class="num">'+(s.bars==null?'—':s.bars)+'</td>'+
+    '</tr>'}).join('');
+  document.getElementById('pg').textContent='صفحه '+(PAGE+1)+' از '+(max+1)+
+     ' — کل '+V.length+' سیگنال'+(FILT?' (فیلترشده)':'');
+  document.getElementById('prev').disabled=PAGE===0;
+  document.getElementById('next').disabled=PAGE>=max;
+}
+function spiralCoords(R,C){
+  const out=[];let top=0,bottom=R-1,left=0,right=C-1;
+  while(out.length<R*C){
+    for(let c=right;c>=left&&out.length<R*C;c--)out.push([top,c]);
+    top++;
+    for(let r=top;r<=bottom&&out.length<R*C;r++)out.push([r,left]);
+    left++;
+    for(let c=left;c<=right&&out.length<R*C;c++)out.push([bottom,c]);
+    bottom--;
+    for(let r=bottom;r>=top&&out.length<R*C;r--)out.push([r,right]);
+    right--;
+  }
+  return out;
+}
+function renderHeat(){
+  const hm=document.getElementById('hm');
+  // ترتیب = جدول: جدیدترین اول (راست-بالا) → مسیر به عقب؛ ۱۵۰ تای جدیدترین
+  const seq=SIGS.slice().sort((a,b)=>b.ts-a.ts).slice(0,150);
+  // قاب راهنما پشت گرید پاک می‌شود؛ خط مارپیچ از SVG رد می‌شود
+  const COLS=30,ROWS=5,cw=100/COLS,ch=100/ROWS;
+  document.getElementById('hline').setAttribute('points','');
+  let pts=[];
+  const seq2=seq;
+  let html='';
+  seq2.forEach((s,k)=>{
+    const r=Math.floor(k/COLS),pos=k%COLS;
+    const col=(r%2===0)?(COLS-pos):(pos+1); // سرپانتین: زوج راست→چپ، فرد چپ→راست
+    let cls='h0';
+    if(s.result==='tp')cls=s.dir===1?'hg':'hr';
+    else if(s.result==='sl'||s.result==='rebound')cls=s.dir===1?'hgd':'hrd';
+    else cls+=' '+(s.dir===1?'dL':'dS');
+    const now=(k===0)?' now':'';
+    const tip=(s.sym||'')+' — '+tehran(s.ts)+' — '+
+      ({tp:'موفق',sl:'ناموفق',rebound:'خنثی',open:'در انتظار'}[s.result]||'')+
+      (s.pct!=null?(' — '+s.pct+'٪'):'');
+    html+='<i class="'+cls+now+'" style="grid-row:'+(r+1)+';grid-column:'+col+'" title="'+tip+
+      '" onclick="setF(\''+(s.sym||'').replace(/'/g,'')+'\')"></i>';
+    pts.push(((col-0.5)*cw).toFixed(2)+','+((r+0.5)*ch).toFixed(2));
+  });
+  hm.innerHTML=html;
+  document.getElementById('hline').setAttribute('points',pts.join(' '));
+  const last10=seq.slice(0,10);
+  const lg=last10.filter(s=>s.dir===1).length;
+  const wr=last10.filter(s=>s.result==='tp'||s.result==='sl');
+  const wrv=wr.length?Math.round(wr.filter(s=>s.result==='tp').length/wr.length*100):null;
+  document.getElementById('hstat').textContent=
+    '۱۲۰ اخیر: '+Math.round(lg/last10.length*100)+'٪ لانگ | وین‌ریت ۱۰ اخیر: '+(wrv==null?'—':wrv+'٪');
+}
+async function load(){
+  try{
+    const r=await fetch('div_scan_signals.json?t='+Date.now());
+    const d=await r.json();
+    SIGS=(d.signals||[]).slice().sort((a,b)=>b.ts-a.ts);
+    const u=new Date((d.updated||0)+3.5*3600*1000);
+    document.getElementById('upd').textContent='آخرین به‌روزرسانی قیمت: '+
+      u.toISOString().slice(11,16)+' تهران — هر ۵ دقیقه';
+  }catch(e){SIGS=[]}
+  render();
+  stats();
+  ctable();
+  renderHeat();
+}
+let CSKEY='pnl',CSDIR=-1;
+function cset(k){if(CSKEY===k)CSDIR*=-1;else{CSKEY=k;CSDIR=(k==='pnl'||k==='wr')?-1:1}ctable()}
+function ctable(){
+  const map={sym:'ch_sym',vol:'ch_vol',n:'ch_n',w:'ch_w',l:'ch_l',wr:'ch_wr',pnl:'ch_pnl'};
+  for(const k in map){const el=document.getElementById(map[k]);
+    el.classList.toggle('on',CSKEY===k);
+    el.innerHTML=el.innerHTML.replace(/ [▲▼]$/,'')+(CSKEY===k?(CSDIR===1?' ▲':' ▼'):'')}
+  const g={};
+  SIGS.forEach(s=>{(g[s.sym]=g[s.sym]||{sym:s.sym,n:0,w:0,l:0,pnl:0,vc:{}}).n++;
+    if(s.vol)g[s.sym].vc[s.vol]=(g[s.sym].vc[s.vol]||0)+1;
+    const risk=s.entry?Math.abs(s.entry-s.stop)/s.entry*100:0;
+    if(s.result==='tp'){g[s.sym].w++;g[s.sym].pnl+=1.0}
+    else if(s.result==='sl'){g[s.sym].l++;g[s.sym].pnl-=2.5}});
+  let v=Object.values(g).map(c=>{const dom=Object.entries(c.vc).sort((a,b)=>b[1]-a[1])[0];
+    return {...c,vol:dom?dom[0]:'—',wr:(c.w+c.l)?c.w/(c.w+c.l)*100:-1}})
+    .sort((a,b)=>{const x=a[CSKEY],y=b[CSKEY];
+      return (typeof x==='string'?String(x).localeCompare(String(y)):x-y)*CSDIR});
+  document.getElementById('ctb').innerHTML=v.slice(0,30).map(c=>
+    '<tr><td class="sym">'+c.sym.replace('/USDT','')+'</td>'+
+    '<td class="'+(c.vol==='H'?'tp':(c.vol==='L'?'':'sym'))+'" style="font-weight:700">'+c.vol+'</td>'+
+    '<td class="num">'+c.n+'</td><td class="pos num">'+c.w+'</td>'+
+    '<td class="neg num">'+c.l+'</td>'+
+    '<td class="'+(c.w+c.l?(c.wr>=50?'pos':'neg'):'')+' num">'+(c.w+c.l?c.wr.toFixed(0)+'٪':'—')+'</td>'+
+    '<td class="'+(c.pnl>=0?'pos':'neg')+' num">'+(c.pnl>=0?'+':'')+c.pnl.toFixed(1)+'٪</td></tr>').join('');
+}
+document.getElementById('prev').onclick=()=>{PAGE--;render()};
+document.getElementById('next').onclick=()=>{PAGE++;render()};
+load();
+setInterval(load,300000);
+</script>
+</body>
+</html>
