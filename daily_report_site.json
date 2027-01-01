@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01 13:45 UTC",
+  "date": "2027-01-01 14:01 UTC",
   "cash": 9985.0,
   "equity": 10002.28,
   "pnl": -39.94,
@@ -119,14 +119,14 @@
       "symbol": "WLFI/USDT",
       "side": "SHORT",
       "entry": 0.0061,
-      "current": 0.0066,
-      "pnl_pct": -8.2,
-      "chg_pct": 8.2,
+      "current": 0.0067,
+      "pnl_pct": -9.84,
+      "chg_pct": 9.84,
       "tp": 0.004507510387845127,
       "sl": 0.007294367209116155,
-      "tp_dist_pct": 31.7,
-      "sl_dist_pct": -10.52,
-      "age_min": 4073.0,
+      "tp_dist_pct": 32.72,
+      "sl_dist_pct": -8.87,
+      "age_min": 4089.0,
       "trail_armed": false
     }
   ],
@@ -243,7 +243,7 @@
     }
   ],
   "tuner": {
-    "ts": 1798811116795,
+    "ts": 1798812060600,
     "n": 136,
     "overall": {
       "n": 136,
