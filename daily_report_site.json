@@ -1,15 +1,15 @@
 {
-  "date": "2027-01-02 02:35 UTC",
+  "date": "2027-01-02 02:52 UTC",
   "cash": 9905.63,
-  "equity": 9968.78,
-  "pnl": -10.0,
+  "equity": 9968.6,
+  "pnl": -9.83,
   "pnl_pct": -0.1,
   "open_positions": 2,
   "closed_trades": 143,
   "realized_usd": -11.19,
-  "unrealized_usd": 1.19,
-  "open_value_usd": 63.15,
-  "legacy_usd": -21.22,
+  "unrealized_usd": 1.36,
+  "open_value_usd": 62.97,
+  "legacy_usd": -21.57,
   "best_trade_usd": 4.12,
   "worst_trade_usd": -3.51,
   "sane_closed": 143,
@@ -126,7 +126,7 @@
       "sl": 0.007294367209116155,
       "tp_dist_pct": 28.45,
       "sl_dist_pct": -15.78,
-      "age_min": 4842.3,
+      "age_min": 4859.3,
       "trail_armed": false
     },
     {
@@ -135,14 +135,14 @@
       "symbol": "COW/USDT",
       "side": "SHORT",
       "entry": 0.1387,
-      "current": 0.1338,
-      "pnl_pct": 3.53,
-      "chg_pct": -3.53,
+      "current": 0.1333,
+      "pnl_pct": 3.89,
+      "chg_pct": -3.89,
       "tp": 0.12673647842001973,
       "sl": 0.1476726411849852,
-      "tp_dist_pct": 5.28,
-      "sl_dist_pct": -10.37,
-      "age_min": 587.0,
+      "tp_dist_pct": 4.92,
+      "sl_dist_pct": -10.78,
+      "age_min": 604.0,
       "trail_armed": true
     }
   ],
@@ -259,7 +259,7 @@
     }
   ],
   "tuner": {
-    "ts": 1798857266141,
+    "ts": 1798858290048,
     "n": 143,
     "overall": {
       "n": 143,
